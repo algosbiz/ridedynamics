@@ -30,7 +30,11 @@ import {
 
 export type ProductPageContent = {
   title: string; // the page's h1
+  href: string;
   brand: string;
+  // One short fact, taken from the specs below. Shown in the header's
+  // Parts menu and on the homepage brand rows.
+  fact: string;
   model: "suspension" | "brake" | "lubricants";
   modelFallback: PageImage; // shown until the 3D files exist
   logo: PageImage;
@@ -49,7 +53,9 @@ const lastOf = (list: string[]) => list[list.length - 1];
 
 export const suspensionPage: ProductPageContent = {
   title: "Suspension Parts",
+  href: "/suspension-parts",
   brand: "K-Tech",
+  fact: "Over 20 years in racing",
   model: "suspension",
   modelFallback: {
     src: "/images/home/category-suspension-parts.png",
@@ -100,7 +106,9 @@ export const suspensionPage: ProductPageContent = {
 
 export const brakesPage: ProductPageContent = {
   title: "Brake Components",
+  href: "/brake-components",
   brand: "Accossato",
+  fact: "Italian, since 1969",
   model: "brake",
   modelFallback: {
     src: "/images/home/category-brake-components.png",
@@ -152,7 +160,9 @@ export const brakesPage: ProductPageContent = {
 
 export const lubricantsPage: ProductPageContent = {
   title: "Lubricants",
+  href: "/lubricants",
   brand: "Rock Oil",
+  fact: "Established 1928",
   model: "lubricants",
   modelFallback: {
     src: "/images/home/category-lubricants.png",

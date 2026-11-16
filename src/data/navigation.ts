@@ -1,4 +1,9 @@
 import type { NavItem } from "@/types";
+import {
+  brakesPage,
+  lubricantsPage,
+  suspensionPage,
+} from "@/data/product-pages";
 
 // The main menu, in the same order as the original website.
 // The desktop header and the mobile menu both read this one list,
@@ -21,3 +26,13 @@ export const showOnlineStoreLink = false;
 
 export const onlineStoreUrl = "http://shop.ridedynamics.com.au";
 export const onlineStoreLabel = "ONLINE STORE / CART";
+
+// The header groups the three product pages under one "Parts" menu, so
+// the bar only carries four links. The footer, the sitemap and the mobile
+// menu's page list still read navItems above.
+export const partsPages = [suspensionPage, brakesPage, lubricantsPage];
+
+export const headerLinks = navItems.filter(
+  (item) =>
+    item.href !== "/" && !partsPages.some((page) => page.href === item.href),
+);

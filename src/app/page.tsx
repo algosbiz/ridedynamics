@@ -38,14 +38,6 @@ export const metadata: Metadata = {
 
 const brands = [suspensionPage, brakesPage, lubricantsPage];
 
-// One short fact per brand for the brand rows, read from each brand's
-// own datasheet so the homepage never says anything the brand page doesn't.
-const brandFacts = [
-  suspensionPage.specs.find((spec) => spec.label === "Track record")!.value,
-  `Since ${brakesPage.specs.find((spec) => spec.label === "Since")!.value}`,
-  `Established ${lubricantsPage.specs.find((spec) => spec.label === "Established")!.value}`,
-];
-
 // The homepage shows a short work order; the full list is on /services.
 const featuredJobs = [0, 4, 1, 8];
 
@@ -261,7 +253,7 @@ export default function HomePage() {
                 <span className="brand-row__name">{brand.brand}</span>
                 <span className="brand-row__meta">
                   <span className="brand-row__title">{brand.title}</span>
-                  <span className="brand-row__fact mono">{brandFacts[index]}</span>
+                  <span className="brand-row__fact mono">{brand.fact}</span>
                 </span>
                 <span
                   className={`brand-row__logo ${brand.logoOnDark ? "brand-row__logo--dark" : ""}`}
