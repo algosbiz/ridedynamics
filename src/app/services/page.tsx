@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import PageHero from "@/components/ui/PageHero";
-import CtaBand from "@/components/ui/CtaBand";
-import NumberedSteps from "@/components/ui/NumberedSteps";
-import SectionHeading from "@/components/ui/SectionHeading";
+import CallBand from "@/components/ui/CallBand";
+import Figure from "@/components/ui/Figure";
+import SectionHead from "@/components/ui/SectionHead";
+import SheetHero from "@/components/ui/SheetHero";
+import WorkOrder from "@/components/ui/WorkOrder";
 import { contactInfo } from "@/data/contact";
 import {
   servicesBottomImages,
@@ -13,6 +14,7 @@ import {
   servicesListIntro,
   servicesOutro,
   servicesSideImages,
+  serviceTitles,
 } from "@/data/services";
 
 export const metadata: Metadata = {
@@ -22,104 +24,101 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-const serviceTitles = [
-  "Front fork maintenance",
-  "Front fork upgrades",
-  "Headset bearings",
-  "Triple clamps",
-  "Rear shock maintenance",
-  "Rear shock upgrades",
-  "Swingarm & linkage",
-  "Swingarm alterations",
-  "Brake servicing",
-  "Custom motorcycle building",
+// Which part of the bike each group of jobs works on.
+const groups = [
+  { label: "Front end", jobs: [0, 1, 2, 3] },
+  { label: "Rear end", jobs: [4, 5, 6, 7] },
+  { label: "Brakes & builds", jobs: [8, 9] },
 ];
 
 export default function ServicesPage() {
   const photos = [
     servicesSideImages[1],
-    ...servicesBottomImages,
+    servicesBottomImages[0],
     servicesSideImages[2],
+    servicesBottomImages[1],
   ];
   return (
-    <div className="rd-page rd-services-page">
-      <PageHero
+    <div className="page services">
+      <SheetHero
+        sheet="03"
+        field="Services"
         eyebrow="Suspension · Brakes · Custom builds"
         title={servicesHeading}
-        lines={[servicesHeading]}
         lead={servicesIntro}
         actions={
           <>
-            <a className="m-btn" href="#list">
-              What we do
+            <a className="btn" href="#list">
+              Open the work order
             </a>
-            <a className="m-link-2" href={contactInfo.phoneHref}>
+            <a className="link" href={contactInfo.phoneHref}>
               Book on {contactInfo.phone}
             </a>
           </>
         }
         visual={
-          <div className="rd-service-seal m-ply">
-            <span className="rd-service-seal__ring" aria-hidden="true" />
+          <div className="services-seal">
+            <span className="services-seal__ring" aria-hidden="true" />
             <Image
               {...servicesSideImages[0]}
               alt={servicesSideImages[0].alt}
               preload
-              sizes="(min-width: 768px) 300px, 220px"
+              sizes="(min-width: 851px) 260px, 200px"
             />
           </div>
         }
       />
-      <section
-        id="list"
-        className="rd-page-section rd-page-split"
-        aria-labelledby="list-title"
-      >
-        <div className="rd-page-sticky">
-          <SectionHeading
-            kicker="What we do"
-            title="Ten jobs, done properly"
-            id="list-title"
-          >
-            <p>{servicesListIntro}</p>
-          </SectionHeading>
+
+      <section id="list" className="section" aria-labelledby="list-title">
+        <SectionHead
+          index="01"
+          kicker="Work order"
+          title="Ten jobs, done properly"
+          id="list-title"
+        >
+          <p>{servicesListIntro}</p>
+        </SectionHead>
+        <div className="job-groups">
+          {groups.map((group) => (
+            <div className="job-group" key={group.label}>
+              <p className="job-group__label mono">{group.label}</p>
+              <WorkOrder
+                start={group.jobs[0] + 1}
+                jobs={group.jobs.map((index) => ({
+                  title: serviceTitles[index],
+                  text: servicesList[index],
+                }))}
+              />
+            </div>
+          ))}
         </div>
-        <div>
-          <NumberedSteps
-            className="rd-service-chapters"
-            items={servicesList.map((text, index) => ({
-              title: serviceTitles[index],
-              text,
-            }))}
-          />
-          <p className="rd-service-outro m-text">{servicesOutro}</p>
-        </div>
+        <p className="services__outro">{servicesOutro}</p>
       </section>
+
       <section
-        className="rd-page-section rd-gallery-section"
+        className="section pinboard-section"
         aria-labelledby="workshop-title"
       >
-        <div className="rd-section-top">
-          <SectionHeading
-            kicker="The workshop"
-            title="Suspension. Brakes. Custom builds."
-            id="workshop-title"
-          />
-        </div>
-        <div className="rd-workshop-grid">
-          {photos.map((image) => (
-            <figure className="rd-photo-well" key={image.src} data-reveal>
-              <Image
-                {...image}
-                alt={image.alt}
-                sizes="(min-width: 768px) 40vw, 85vw"
-              />
-              <figcaption className="m-text-3">{image.alt}</figcaption>
-            </figure>
+        <SectionHead
+          index="02"
+          kicker="The workshop"
+          title="Suspension. Brakes. Custom builds."
+          id="workshop-title"
+        />
+        <div className="pinboard pinboard--four">
+          {photos.map((image, index) => (
+            <Figure
+              key={image.src}
+              image={image}
+              number={index + 1}
+              tilt={[-1.4, 1, 1.6, -0.8][index]}
+              sizes="(min-width: 851px) 30vw, 85vw"
+            />
           ))}
         </div>
       </section>
-      <CtaBand title="Book your suspension in" />
+
+      <CallBand title="Book your suspension in" />
     </div>
   );
 }

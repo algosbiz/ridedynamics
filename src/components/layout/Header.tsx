@@ -5,20 +5,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { contactInfo } from "@/data/contact";
-import { navItems } from "@/data/navigation";
+import {
+  navItems,
+  onlineStoreLabel,
+  onlineStoreUrl,
+  showOnlineStoreLink,
+} from "@/data/navigation";
 import { toSentenceCase } from "@/lib/text";
 
+// The bar along the top of every page, and the full-screen menu used
+// below 1151px. The bar slides away while scrolling down and comes back
+// as soon as the visitor scrolls up or tabs into it.
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-  const closeButton = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
-  const home = pathname === "/";
-  const close = () => {
+
+  const close = (refocus = true) => {
     setOpen(false);
-    toggle.current?.focus();
+    if (refocus) toggle.current?.focus();
   };
 
   useEffect(() => {
@@ -26,7 +33,7 @@ export default function Header() {
     const onScroll = () => {
       const y = window.scrollY;
       if (Math.abs(y - previous) > 4) {
-        setHidden(y > previous && y > 140);
+        setHidden(y > previous && y > 160);
         previous = y;
       }
     };
@@ -34,22 +41,26 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // While the menu is open: lock the page, keep Tab inside the menu and
+  // let Escape close it.
   useEffect(() => {
     if (!open) return;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeButton.current?.focus();
+    menu.current?.querySelector<HTMLElement>("a[href]")?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
         toggle.current?.focus();
+        return;
       }
       if (event.key !== "Tab") return;
-      const nodes =
-        menu.current?.querySelectorAll<HTMLElement>("a[href], button");
-      if (!nodes?.length) return;
-      const first = nodes[0],
-        last = nodes[nodes.length - 1];
+      const nodes = [
+        toggle.current,
+        ...(menu.current?.querySelectorAll<HTMLElement>("a[href]") ?? []),
+      ].filter(Boolean) as HTMLElement[];
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
@@ -65,17 +76,21 @@ export default function Header() {
     };
   }, [open]);
 
+  const current = navItems.find((item) => item.href === pathname);
+
   return (
     <header
-      id="navigation"
+      className="site-header"
       data-hidden={hidden && !open ? "" : undefined}
+      data-open={open ? "" : undefined}
       onFocusCapture={() => setHidden(false)}
     >
-      <div className="nav__bar m-board">
+      <div className="site-header__bar">
         <Link
-          className="nav__brand"
-          href={home ? "#hero" : "/"}
+          className="site-header__brand"
+          href="/"
           aria-label="Ride Dynamics home"
+          onClick={() => close(false)}
         >
           <Image
             src="/images/logo/ride-dynamics-mark.png"
@@ -83,16 +98,16 @@ export default function Header() {
             height={30}
             alt=""
           />
-          <span className="m-title">Ride Dynamics.</span>
+          <span>Ride Dynamics</span>
         </Link>
-        <nav aria-label="Main menu">
-          <ul className="nav__links">
+
+        <nav className="site-header__nav" aria-label="Main menu">
+          <ul>
             {navItems
               .filter((item) => item.href !== "/")
               .map((item) => (
                 <li key={item.href}>
                   <Link
-                    className="m-link-2"
                     href={item.href}
                     aria-current={pathname === item.href ? "page" : undefined}
                   >
@@ -102,59 +117,70 @@ export default function Header() {
               ))}
           </ul>
         </nav>
-        <a className="m-btn nav__cta" href={contactInfo.phoneHref}>
-          <span className="m-btn__label">{contactInfo.phone}</span>
+
+        <a className="site-header__call" href={contactInfo.phoneHref}>
+          <span className="site-header__dot" aria-hidden="true" />
+          {contactInfo.phone}
         </a>
+
         <button
           ref={toggle}
-          className="m-icon-btn nav__toggle"
+          className="site-header__toggle"
           type="button"
           aria-expanded={open}
           aria-controls="menu"
-          aria-label="Open menu"
-          onClick={() => setOpen(true)}
+          onClick={() => (open ? close() : setOpen(true))}
         >
-          <span className="m-icon-btn__glyph" aria-hidden="true" />
+          <span className="label">{open ? "Close" : "Menu"}</span>
+          <span className="site-header__burger" aria-hidden="true" />
         </button>
       </div>
+
       <div
         ref={menu}
-        className="nav__menu m-ply"
         id="menu"
+        className="site-menu"
         data-lenis-prevent
         hidden={!open}
         role={open ? "dialog" : undefined}
         aria-modal={open ? true : undefined}
         aria-label="Main menu"
       >
-        <button
-          ref={closeButton}
-          className="m-icon-btn nav__menu-close"
-          type="button"
-          aria-expanded="true"
-          aria-controls="menu"
-          aria-label="Close menu"
-          onClick={close}
-        >
-          <span className="m-icon-btn__glyph" aria-hidden="true" />
-        </button>
+        <p className="site-menu__meta mono">
+          <span>Index</span>
+          <span>{current ? toSentenceCase(current.label) : "Ride Dynamics"}</span>
+        </p>
         <nav aria-label="Mobile menu">
-          <ul className="nav__menu-links">
-            {navItems.map((item) => (
+          <ol className="site-menu__links">
+            {navItems.map((item, index) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  onClick={close}
+                  onClick={() => close(false)}
                   aria-current={pathname === item.href ? "page" : undefined}
                 >
+                  <span className="mono" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   {toSentenceCase(item.label)}
                 </Link>
               </li>
             ))}
-          </ul>
+            {showOnlineStoreLink && (
+              <li>
+                <a href={onlineStoreUrl}>
+                  <span className="mono" aria-hidden="true">
+                    {String(navItems.length + 1).padStart(2, "0")}
+                  </span>
+                  {toSentenceCase(onlineStoreLabel)}
+                </a>
+              </li>
+            )}
+          </ol>
         </nav>
-        <a className="nav__menu-lang" href={contactInfo.phoneHref}>
-          Call {contactInfo.phone}
+        <a className="site-menu__call" href={contactInfo.phoneHref}>
+          <span className="mono">Call the workshop</span>
+          {contactInfo.phone}
         </a>
       </div>
     </header>

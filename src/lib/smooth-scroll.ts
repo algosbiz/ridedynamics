@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Use the reference's wheel damping and the same clock as the scroll scenes.
-// Touch scrolling remains native. This runs only on the animated home page.
+// Touch scrolling remains native. Runs on every page when motion is allowed.
 export function initSmoothScroll(): () => void {
   const lenis = new Lenis({
     lerp: 0.085,

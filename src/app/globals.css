@@ -1,273 +1,97 @@
 @import "tailwindcss";
 
 /*
-  Ride Dynamics design tokens.
+  Ride Dynamics — "Setup Sheet" design.
 
-  The brand colours were measured from the original site
-  (https://www.ridedynamics.com.au). The surface/line shades are new for
-  the redesign and are only darker or lighter steps of the same black.
+  The site reads like the setup sheet a suspension tuner fills in for a
+  bike: light paper, ink, typewriter-style labels and measurement marks.
+  The two brand colours come straight from the logo: the red of the coil
+  spring and the yellow outline of the lettering.
 
-  Tailwind v4 turns these into utility classes automatically, so
-  `--color-rd-red` becomes `text-rd-red`, `bg-rd-red`, `border-rd-red`.
+  The signature is the spring. Display type is set in Archivo, whose
+  width axis runs from 62% to 125%, so headings can compress and rebound
+  like a coil as the page scrolls (see src/lib/motion.ts).
+
+  Tailwind v4 turns the @theme values into utility classes, so
+  `--color-rd-red` becomes `text-rd-red`, `bg-rd-red` and so on.
 */
 @theme {
-  --color-rd-red: #ed1c24; /* brand red */
-  --color-rd-red-dark: #a41c24; /* the bar at the very bottom of the page */
-  --color-rd-black: #0e0e0f; /* menu bar */
-  --color-rd-panel: #000000;
-  /* Three text roles on dark: light (primary), gray (secondary, body
-     text, the original site's colour) and muted (labels and meta). */
-  --color-rd-light: #e4e4e6;
-  --color-rd-gray: #8f8f8f;
-  --color-rd-gray-hover: #a8a8a8;
-  --color-rd-muted: #7d7d83;
-  --color-rd-yellow: #fdd900;
+  --color-rd-paper: #ecebe5; /* the page */
+  --color-rd-card: #f8f7f3; /* cards and plates on the page */
+  --color-rd-ink: #151515; /* text and dark sections */
+  --color-rd-graphite: #5b5953; /* secondary text on paper */
+  --color-rd-red: #e2231a; /* the coil spring in the logo */
+  --color-rd-red-ink: #b8160f; /* red small text on paper (AA contrast) */
+  --color-rd-yellow: #f6d50d; /* the logo lettering outline */
+  --color-rd-muted: #8a877f; /* captions on dark */
+  --color-rd-light: #ecebe5;
 
-  /* Redesign surfaces: the page, a raised card face, and hairlines. */
-  --color-rd-ink: #09090a;
-  --color-rd-surface: #141416;
-  --color-rd-surface-2: #1c1c1f;
-  --color-rd-line: #2c2c30;
-  /* Brand logo plates: the pale grey the original site used behind its
-     product photos. */
-  --color-rd-paper: #f1f0ee;
-
-  /* One easing curve for every transition and GSAP tween
-     (GSAP's "power4.out" is the same shape). */
   --ease-rd: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Match the reference's display/body pairing across all existing pages. */
-  --font-body: var(--font-instrument-sans), Arial, Helvetica, sans-serif;
-  --font-cond: var(--font-gabarito), Arial, sans-serif;
-  --font-plain: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-sans: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
+  --font-plain: var(--font-archivo), Arial, sans-serif;
 
-  /* The original site changes layout at 676px, 851px and 1151px. */
   --breakpoint-tablet: 676px;
   --breakpoint-laptop: 851px;
   --breakpoint-desktop: 1151px;
 }
 
-/* ---------------------------------------------------------------
-   Surfaces
-   A tiny SVG noise tile gives every dark surface a fine grain, like
-   powder-coated metal. It is drawn once by the browser and repeated,
-   so it costs no request and no JavaScript.
-   --------------------------------------------------------------- */
 :root {
-  --rd-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --rd-header-h: 60px;
-  color-scheme: dark;
+  --paper: var(--color-rd-paper);
+  --card: var(--color-rd-card);
+  --ink: var(--color-rd-ink);
+  --graphite: var(--color-rd-graphite);
+  --red: var(--color-rd-red);
+  --red-ink: var(--color-rd-red-ink);
+  --yellow: var(--color-rd-yellow);
+  --line: rgb(21 21 21 / 0.16);
+  --line-strong: rgb(21 21 21 / 0.55);
+  --line-dark: rgb(236 235 229 / 0.16);
+  --ease: var(--ease-rd);
+
+  /* Page frame */
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1440px;
+  --header-h: 64px;
+  /* Usable line width for display type that must fit on one line. Big
+     single-line words divide this by their own width in em (measured at
+     the 125% width they rest at), so they always fit the screen. */
+  --fit-w: calc(min(100vw, var(--max)) - 2 * var(--gutter) - 24px);
+
+  /* Engineering-paper grid, drawn by the browser (no request). */
+  --grid-size: 24px;
+  --grid: linear-gradient(rgb(21 21 21 / 0.055) 1px, transparent 1px) 0 0 /
+      var(--grid-size) var(--grid-size),
+    linear-gradient(90deg, rgb(21 21 21 / 0.055) 1px, transparent 1px) 0 0 /
+      var(--grid-size) var(--grid-size);
+
+  color-scheme: light;
 }
 
 html {
-  background: var(--color-rd-ink);
-  scroll-padding-top: calc(var(--rd-header-h) + 16px);
+  background: var(--paper);
+  scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
 body {
-  font-family: var(--font-body);
-  color: var(--color-rd-gray);
-  background: var(--rd-grain), var(--color-rd-ink);
-  padding-top: var(--rd-header-h);
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.rd-grain {
-  background-image: var(--rd-grain);
+a {
+  color: inherit;
 }
 
-/* The raised panel most sections sit on. */
-.rd-surface {
-  background: var(--rd-grain), linear-gradient(180deg, #17171a, #111113);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 1px 0 rgba(0, 0, 0, 0.8);
-}
-
-/* ---------------------------------------------------------------
-   Pressed type
-   .rd-emboss  - raised, readable lettering for real headings.
-   .rd-deboss  - lettering stamped *into* the surface. Low contrast on
-                 purpose, so it is only used for decorative words that
-                 are hidden from screen readers.
-   --------------------------------------------------------------- */
-.rd-emboss {
-  color: var(--color-rd-light);
-  text-shadow:
-    0 -1px 0 rgba(0, 0, 0, 0.9),
-    0 1px 0 rgba(255, 255, 255, 0.14),
-    0 3px 10px rgba(0, 0, 0, 0.55);
-}
-
-.rd-emboss-red {
-  color: var(--color-rd-red);
-  text-shadow:
-    0 -1px 0 rgba(0, 0, 0, 0.85),
-    0 1px 0 rgba(255, 180, 180, 0.22),
-    0 3px 12px rgba(0, 0, 0, 0.6);
-}
-
-.rd-deboss {
-  color: #121214;
-  text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.07),
-    0 -1px 0 rgba(0, 0, 0, 0.95);
-}
-
-/* ---------------------------------------------------------------
-   Die-cut card
-   A card face with a window cut out of it. The product picture sits
-   *behind* the face, so it shows through the window, and when it moves
-   up it slides out over the top edge of the card - like a part being
-   lifted out of its box.
-
-   The face is drawn by a huge spread shadow around the transparent
-   window; the face clips that shadow to its own rounded edges.
-   --------------------------------------------------------------- */
-.rd-diecut {
-  --face: #18181b;
-  --win-top: 9%;
-  --win-x: 11%;
-  --win-h: 60%;
-  --win-radius: 50% 50% 12px 12px / 34% 34% 12px 12px;
-  position: relative;
-  isolation: isolate;
-}
-
-.rd-diecut-media {
-  position: absolute;
-  z-index: 0;
-  top: var(--win-top);
-  left: var(--win-x);
-  right: var(--win-x);
-  height: var(--win-h);
-  border-radius: var(--win-radius);
-  /* Pure white, the same white the product photos were shot on, so the
-     photo's own edge disappears into the window. */
-  background: #ffffff;
-}
-
-.rd-diecut-lift {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-
-.rd-diecut-img {
-  position: absolute;
-  inset: 6% 8% 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  transition: transform 0.4s var(--ease-rd);
-}
-
-.rd-diecut-img img {
-  max-height: 100%;
-  width: auto;
-  object-fit: contain;
-}
-
-.rd-diecut-face {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  border-radius: 16px;
-  pointer-events: none;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
-    0 18px 40px -18px rgba(0, 0, 0, 0.9);
-}
-
-.rd-diecut-face::before {
-  /* the grain on the face, above the window shadow */
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background-image: var(--rd-grain);
-  opacity: 0.9;
-}
-
-.rd-diecut-window {
-  position: absolute;
-  top: var(--win-top);
-  left: var(--win-x);
-  right: var(--win-x);
-  height: var(--win-h);
-  border-radius: var(--win-radius);
-  box-shadow:
-    0 0 0 200vmax var(--face),
-    inset 0 8px 16px rgba(0, 0, 0, 0.55),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.rd-diecut-body {
-  position: relative;
-  z-index: 2;
-}
-
-/* Hover: the part lifts out of the box. Pointer devices only. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .rd-diecut:hover .rd-diecut-img,
-  .rd-diecut:focus-visible .rd-diecut-img,
-  .rd-diecut:focus-within .rd-diecut-img {
-    transform: translateY(-22%);
-  }
-}
-
-/* ---------------------------------------------------------------
-   Dashed spec table and numbered steps
-   --------------------------------------------------------------- */
-.rd-dash {
-  border-color: rgba(143, 143, 143, 0.35);
-  border-style: dashed;
-}
-
-/* The native <details> marker is replaced by our own plus sign. */
-.rd-faq summary {
-  list-style: none;
-}
-.rd-faq summary::-webkit-details-marker {
-  display: none;
-}
-.rd-faq[open] .rd-faq-icon {
-  transform: rotate(45deg);
-}
-
-/* ---------------------------------------------------------------
-   Entrance on first paint (CSS only, so there is no flash before the
-   JavaScript arrives). Skipped for people who prefer less motion.
-   --------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  .rd-rise {
-    animation: rd-rise 0.5s var(--ease-rd) both;
-    animation-delay: var(--d, 0s);
-  }
-}
-
-@keyframes rd-rise {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Make keyboard focus clearly visible. */
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
-  outline: 2px solid var(--color-rd-red);
+:where(a, button, summary, input, textarea, canvas):focus-visible {
+  outline: 2px solid var(--red);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--color-rd-red);
-  color: #fff;
+  background: var(--yellow);
+  color: var(--ink);
 }

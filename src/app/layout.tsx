@@ -1,25 +1,27 @@
 import type { Metadata } from "next";
-import { Gabarito, Instrument_Sans } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-import "./reference-design.css";
-import "./inner-pages.css";
+import "./sheet.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import TravelGauge from "@/components/layout/TravelGauge";
 import MotionDirector from "@/components/motion/MotionDirector";
-import ReliefDefinitions from "@/components/home/ReliefDefinitions";
 import { isProduction, site } from "@/data/site";
 
-// Self-host the same open-source typefaces used in the design reference.
-const instrumentSans = Instrument_Sans({
+// Archivo carries the whole site. Its width axis (62%-125%) is what lets
+// the display type compress and rebound like a spring.
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-instrument-sans",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const gabarito = Gabarito({
+// Typewriter-style labels, as on a workshop setup sheet.
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-gabarito",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -42,18 +44,18 @@ export default function RootLayout({
     <html
       lang="en-US"
       data-scroll-behavior="smooth"
-      className={`${instrumentSans.variable} ${gabarito.variable}`}
+      className={`${archivo.variable} ${jetbrains.variable}`}
     >
       <body className="flex min-h-screen flex-col">
-        <a className="rd-skip-link" href="#main">
+        <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <ReliefDefinitions />
         <Header />
         <main id="main" className="flex-1 overflow-x-clip">
           {children}
         </main>
         <Footer />
+        <TravelGauge />
         <MotionDirector />
       </body>
     </html>

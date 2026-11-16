@@ -1,6 +1,6 @@
 "use client";
 
-// The small credit line in the red bar at the very bottom of the page.
+// The small credit line at the very bottom of the footer.
 //
 // This file needs "use client" for two reasons: it has to know which page
 // the visitor is on (the extra credit only shows on the homepage), and it
@@ -35,7 +35,7 @@ export default function FooterCredit({ builtInYear }: FooterCreditProps) {
   );
 
   return (
-    <p className="text-center font-plain text-[10px] leading-[15px] font-light tracking-[1px] text-white">
+    <p className="mono site-footer__credit">
       {`© ${year}. ${footerCredit.business}.`}
       {isHomepage && (
         <>
@@ -45,7 +45,6 @@ export default function FooterCredit({ builtInYear }: FooterCreditProps) {
             href={footerCredit.homepageCreditHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-rd-yellow"
           >
             {footerCredit.homepageCreditLink}
           </a>

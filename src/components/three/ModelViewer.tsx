@@ -145,7 +145,7 @@ export default function ModelViewer({
             // Product photos are small files, so they are allowed to grow
             // to at most 1.5x their real size to fill the stage.
             style={{ height: `min(78%, ${Math.round(poster.height! * 1.5)}px)` }}
-            className="w-auto max-w-full object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.6)]"
+            className="w-auto max-w-full object-contain mix-blend-multiply"
           />
         ) : (
           <Image
@@ -154,7 +154,7 @@ export default function ModelViewer({
             fill
             preload={preload}
             sizes="(min-width: 851px) 40vw, 90vw"
-            className="object-contain"
+            className="object-contain mix-blend-multiply"
           />
         )}
       </div>
@@ -174,7 +174,7 @@ export default function ModelViewer({
       )}
 
       {ready && (
-        <p className="pointer-events-none absolute right-0 bottom-0 left-0 text-center text-xs text-rd-muted">
+        <p className="pointer-events-none absolute right-0 bottom-0 left-0 text-center font-mono text-[11px] tracking-[0.08em] text-rd-graphite uppercase">
           Drag to turn
         </p>
       )}

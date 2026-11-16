@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { contactInfo } from "@/data/contact";
 
+// The enquiry form. There is no mail server behind the site, so sending
+// opens the visitor's own email app with the enquiry filled in.
 export default function ContactForm() {
   const [prepared, setPrepared] = useState(false);
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -10,33 +12,31 @@ export default function ContactForm() {
     const form = new FormData(event.currentTarget);
     const name = String(form.get("name") ?? "").trim();
     const email = String(form.get("email") ?? "").trim();
+    const bike = String(form.get("bike") ?? "").trim();
     const message = String(form.get("message") ?? "").trim();
     const subject = encodeURIComponent(`Ride Dynamics enquiry — ${name}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      `Name: ${name}\nEmail: ${email}${bike ? `\nBike: ${bike}` : ""}\n\n${message}`,
     );
     window.location.href = `mailto:${contactInfo.emails[0]}?subject=${subject}&body=${body}`;
     setPrepared(true);
   }
   return (
-    <form className="contact__form" onSubmit={submit}>
-      <p className="m-text-2">
-        Contact Ride Dynamics, motorcycle suspension and brake specialist.
-      </p>
-      <label className="m-field">
-        <span className="m-field__label">Your name</span>
+    <form className="form" onSubmit={submit}>
+      <label className="field">
+        <span className="field__label mono">Your name</span>
         <input
-          className="m-field__input"
+          className="field__input"
           name="name"
           autoComplete="name"
           required
           maxLength={120}
         />
       </label>
-      <label className="m-field">
-        <span className="m-field__label">Email</span>
+      <label className="field">
+        <span className="field__label mono">Email</span>
         <input
-          className="m-field__input"
+          className="field__input"
           name="email"
           type="email"
           autoComplete="email"
@@ -44,24 +44,32 @@ export default function ContactForm() {
           maxLength={254}
         />
       </label>
-      <label className="m-field contact__wide">
-        <span className="m-field__label">Your enquiry</span>
+      <label className="field form__wide">
+        <span className="field__label mono">
+          Bike <span className="field__optional">(make, model, year — optional)</span>
+        </span>
+        <input className="field__input" name="bike" maxLength={160} />
+      </label>
+      <label className="field form__wide">
+        <span className="field__label mono">Your enquiry</span>
         <textarea
-          className="m-field__input"
+          className="field__input"
           name="message"
           rows={5}
           required
           maxLength={5000}
         />
       </label>
-      <button className="m-btn" type="submit">
-        <span className="m-btn__label">Enquire now</span>
-      </button>
-      <p className="contact__wide rd-form-note" role="status">
-        {prepared
-          ? "Your email draft is ready in your email app. Send it there to complete your enquiry."
-          : "Opens your email app with your enquiry filled in."}
-      </p>
+      <div className="form__wide form__submit">
+        <button className="btn" type="submit">
+          Send enquiry
+        </button>
+        <p className="form__note" role="status">
+          {prepared
+            ? "Your email draft is ready in your email app. Send it there to complete your enquiry."
+            : "Opens your email app with your enquiry filled in."}
+        </p>
+      </div>
     </form>
   );
 }

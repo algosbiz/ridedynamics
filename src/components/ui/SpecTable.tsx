@@ -1,17 +1,21 @@
-export type Spec = { label: string; value: React.ReactNode };
+import type { ReactNode } from "react";
+
+export type Spec = { label: string; value: ReactNode };
 type SpecTableProps = { specs: Spec[]; caption?: string; className?: string };
 
+// A datasheet: label on the left in typewriter type, value on the right,
+// each row on a ruled line.
 export default function SpecTable({
   specs,
   caption,
   className = "",
 }: SpecTableProps) {
   return (
-    <dl className={`rd-spec-sheet ${className}`} aria-label={caption}>
+    <dl className={`spec ${className}`} aria-label={caption}>
       {specs.map((spec) => (
         <div key={spec.label}>
-          <dt className="m-text-3">{spec.label}</dt>
-          <dd className="m-text">{spec.value}</dd>
+          <dt className="mono">{spec.label}</dt>
+          <dd>{spec.value}</dd>
         </div>
       ))}
     </dl>

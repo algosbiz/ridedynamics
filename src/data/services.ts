@@ -62,3 +62,18 @@ export const servicesBottomImages: PageImage[] = [
     height: 118,
   },
 ];
+
+// Short titles for the ten jobs in servicesList, in the same order.
+// Used as headings on the work order (Services page and homepage).
+export const serviceTitles = [
+  "Front fork maintenance",
+  "Front fork upgrades",
+  "Headset bearings",
+  "Triple clamps",
+  "Rear shock maintenance",
+  "Rear shock upgrades",
+  "Swingarm & linkage",
+  "Swingarm alterations",
+  "Brake servicing",
+  "Custom motorcycle building",
+];

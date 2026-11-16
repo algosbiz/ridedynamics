@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import PageHero from "@/components/ui/PageHero";
 import ContactForm from "@/components/home/ContactForm";
+import SectionHead from "@/components/ui/SectionHead";
+import SheetHero from "@/components/ui/SheetHero";
 import SpecTable from "@/components/ui/SpecTable";
-import SectionHeading from "@/components/ui/SectionHeading";
 import { contactInfo } from "@/data/contact";
 import { site } from "@/data/site";
 
@@ -17,104 +16,92 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const webAddress = site.productionUrl.replace(/^https?:\/\//, "");
   return (
-    <div className="rd-page rd-contact-page">
-      <PageHero
+    <div className="page contact-page">
+      <SheetHero
+        sheet="07"
+        field="Contact"
         eyebrow="Motorcycle suspension and brake specialist"
         title="Contact"
-        lines={["Contact"]}
+        lead="Call, email or send an enquiry to the workshop at Yatala, Queensland."
         actions={
           <>
-            <a className="m-btn" href={contactInfo.phoneHref}>
+            <a className="btn" href={contactInfo.phoneHref}>
               Call {contactInfo.phone}
             </a>
-            <a className="m-link-2" href={`mailto:${contactInfo.emails[0]}`}>
-              Email us
+            <a className="link" href="#enquiry">
+              Send an enquiry
             </a>
           </>
         }
-        visual={
-          <div className="rd-contact-logo m-ply">
-            <Image
-              src="/images/logo/ride-dynamics-logo.png"
-              alt="Ride Dynamics"
-              width={630}
-              height={292}
-              preload
-              sizes="(min-width: 768px) 40vw, 85vw"
-            />
-          </div>
-        }
       />
+
+      <section className="section contact-dial" aria-label="Phone">
+        <a className="contact-dial__number" href={contactInfo.phoneHref}>
+          <span className="mono">Mobile</span>
+          <span className="spring-type" data-spring="expand">
+            {contactInfo.phone}
+          </span>
+        </a>
+      </section>
+
       <section
         id="enquiry"
-        className="rd-page-section rd-contact"
-        aria-labelledby="details-title"
+        className="section contact-sheet"
+        aria-labelledby="enquiry-title"
       >
-        <div className="rd-contact__header">
-          <SectionHeading
-            kicker="Details"
-            title="Ride Dynamics"
-            id="details-title"
+        <div className="contact-sheet__form">
+          <SectionHead
+            index="01"
+            kicker="Enquiry"
+            title="Tell us about your bike"
+            id="enquiry-title"
           />
-          <a className="rd-contact-phone m-cut" href={contactInfo.phoneHref}>
-            {contactInfo.phone}
-          </a>
-        </div>
-        <div className="rd-contact__body">
           <ContactForm />
-          <aside>
-            <SpecTable
-              caption="Contact details"
-              specs={[
-                {
-                  label: "Mobile",
-                  value: (
-                    <a className="m-link-2" href={contactInfo.phoneHref}>
-                      {contactInfo.phone}
-                    </a>
-                  ),
-                },
-                {
-                  label: "Email",
-                  value: (
-                    <div className="rd-contact-emails">
-                      {contactInfo.emails.map((email) => (
-                        <a
-                          key={email}
-                          className="m-link-2"
-                          href={`mailto:${email}`}
-                        >
-                          {email}
-                        </a>
-                      ))}
-                    </div>
-                  ),
-                },
-                {
-                  label: "Address",
-                  value: (
-                    <address>
-                      {contactInfo.address.map((line) => (
-                        <span className="block" key={line}>
-                          {line}
-                        </span>
-                      ))}
-                    </address>
-                  ),
-                },
-                {
-                  label: "Web",
-                  value: (
-                    <a className="m-link-2" href={site.productionUrl}>
-                      {webAddress}
-                    </a>
-                  ),
-                },
-                { label: "ABN", value: contactInfo.abn },
-              ]}
-            />
-          </aside>
         </div>
+        <aside className="datasheet" aria-labelledby="details-title" data-reveal>
+          <p className="datasheet__head mono">
+            <span id="details-title">Details</span>
+            <span>Ride Dynamics</span>
+          </p>
+          <SpecTable
+            caption="Contact details"
+            specs={[
+              {
+                label: "Mobile",
+                value: <a href={contactInfo.phoneHref}>{contactInfo.phone}</a>,
+              },
+              {
+                label: "Email",
+                value: (
+                  <span className="stack">
+                    {contactInfo.emails.map((email) => (
+                      <a key={email} href={`mailto:${email}`}>
+                        {email}
+                      </a>
+                    ))}
+                  </span>
+                ),
+              },
+              {
+                label: "Address",
+                value: (
+                  <address>
+                    {contactInfo.address.map((line) => (
+                      <span className="block" key={line}>
+                        {line}
+                      </span>
+                    ))}
+                  </address>
+                ),
+              },
+              {
+                label: "Web",
+                value: <a href={site.productionUrl}>{webAddress}</a>,
+              },
+              { label: "ABN", value: contactInfo.abn },
+            ]}
+          />
+        </aside>
       </section>
     </div>
   );
