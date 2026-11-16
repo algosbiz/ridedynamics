@@ -9,8 +9,9 @@
 //                           place on load like a spring settling
 //   data-spring="expand"    display type that springs out to full width
 //                           when it scrolls into view
-//   data-shock              the CSS shock absorber; in the home hero it
-//                           compresses together with the headline
+//   data-shock              the CSS shock absorber; in the home hero (and
+//                           in a [data-spring-group], the footer) it
+//                           compresses together with the display type
 //   data-reveal             fades and rises in once, when scrolled to
 //   data-work-order         the tick boxes are ticked off one by one
 //   data-dim                a dimension line that draws itself out
@@ -82,8 +83,11 @@ function compressSprings(root: HTMLElement) {
 
 function expandSprings(scope: ParentNode) {
   scope.querySelectorAll<HTMLElement>('[data-spring="expand"]').forEach((text) => {
+    // A shock in the same group (the footer) compresses with the text.
+    const shock =
+      text.closest("[data-spring-group]")?.querySelector<HTMLElement>("[data-shock]") ?? null;
     const state = { load: 0, scroll: 0 };
-    const apply = makeSpring(text, null, state);
+    const apply = makeSpring(text, shock, state);
     const squeezed = 0.7;
     if (belowFold(text)) {
       state.load = squeezed;

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Coil from "@/components/ui/Coil";
 import { contactInfo } from "@/data/contact";
 import {
   headerLinks,
@@ -173,13 +174,7 @@ export default function Header() {
           aria-label="Ride Dynamics home"
           onClick={() => closeMenu(false)}
         >
-          <span className="brand__coil" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-          </span>
+          <Coil />
           <span className="brand__word" aria-hidden="true">
             Ride Dynamics
           </span>

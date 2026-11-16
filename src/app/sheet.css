@@ -894,77 +894,240 @@ address {
 /* =========================================================
    4. Footer and call band
    ========================================================= */
+/* The footer: a drawing's title block, on a slightly darker sheet so it
+   reads as the end of the page after the paper sections above it. */
 .site-footer {
-  background: var(--ink);
-  color: var(--paper);
+  position: relative;
+  background:
+    var(--grid),
+    color-mix(in srgb, var(--paper) 80%, #cfcabd);
+  border-top: 3px solid var(--ink);
   overflow: hidden;
 }
 .site-footer__inner {
   max-width: var(--max);
   margin-inline: auto;
-  padding: clamp(56px, 8vw, 110px) var(--gutter) 28px;
+  padding: clamp(40px, 6vw, 80px) var(--gutter) clamp(20px, 3vw, 32px);
 }
-.site-footer__mark {
+
+.footer-mark__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  color: var(--graphite);
+}
+.footer-mark__shock {
+  --h: clamp(30px, 4.2vw, 64px);
+}
+.footer-mark__shock .shock__eye {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--paper) 80%, #cfcabd) 0 calc(var(--h) * 0.13),
+      #3a3a3a calc(var(--h) * 0.13 + 1px) calc(var(--h) * 0.17),
+      transparent calc(var(--h) * 0.17 + 1px)
+    ),
+    linear-gradient(180deg, #7b7b7b, #555 70%, #4a4a4a);
+}
+.footer-mark__word {
+  margin-top: clamp(14px, 2vw, 24px);
   /* "RIDE DYNAMICS" is 10.55em wide at full width */
   font-size: min(calc(var(--fit-w) / 10.75), 140px);
   line-height: 0.82;
-  font-weight: 850;
-  text-transform: uppercase;
-  white-space: nowrap;
   letter-spacing: -0.02em;
-  color: var(--paper);
-  margin-bottom: clamp(40px, 6vw, 80px);
+  white-space: nowrap;
 }
-.site-footer__cols {
+
+/* Title block: ruled cells, ink lines, like the corner of a drawing. */
+.title-block {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 36px 28px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line-dark);
+  margin-top: clamp(32px, 5vw, 64px);
+  background: var(--card);
+  border: 2px solid var(--ink);
 }
-.site-footer .label {
-  color: var(--color-rd-muted);
-  margin-bottom: 14px;
-}
-.site-footer ul {
+.tb-cell {
   display: grid;
+  align-content: start;
   gap: 8px;
+  padding: 18px 20px 22px;
+  border-bottom: 1px solid var(--ink);
 }
-.site-footer a {
-  text-decoration: none;
-  transition: color 0.2s var(--ease);
+.tb-label {
+  color: var(--graphite);
+  font-size: 10.5px;
 }
-.site-footer a:hover {
-  color: var(--yellow);
+.tb-label--gap {
+  margin-top: 14px;
 }
-.site-footer address,
-.site-footer li {
+.tb-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 850;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.tb-tagline {
+  color: var(--graphite);
   font-size: 15px;
   line-height: 1.5;
 }
-.site-footer__services li::before {
-  content: "— ";
-  color: var(--red);
-}
-.site-footer__abn {
-  margin-top: 12px;
-  color: var(--color-rd-muted);
-}
-.site-footer__legal {
+.tb-services {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+}
+.tb-services li {
+  padding: 3px 8px;
+  border: 1px solid var(--ink);
+  font-size: 10.5px;
+}
+.tb-services li:first-child {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  font-weight: 700;
+}
+
+.sheet-index {
+  display: grid;
+}
+.sheet-index a {
+  display: flex;
+  align-items: baseline;
   gap: 12px;
-  margin-top: 56px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line-dark);
-  color: var(--color-rd-muted);
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s var(--ease), padding 0.35s var(--ease);
+}
+.sheet-index li:last-child a {
+  border-bottom: 0;
+}
+.sheet-index .mono {
+  color: var(--graphite);
+  font-size: 10.5px;
+}
+.sheet-index a:hover {
+  color: var(--red-ink);
+  padding-left: 4px;
+}
+.sheet-index a[aria-current="page"] .mono,
+.sheet-index a[aria-current="page"] {
+  color: var(--red-ink);
+}
+.sheet-index__here,
+.sheet-index a[aria-current="page"] .sheet-index__here {
+  margin-left: auto;
+  padding: 1px 6px;
+  background: var(--red);
+  color: #fff;
+  font-size: 9.5px;
+}
+
+.tb-phone {
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 850;
+  font-stretch: 120%;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.tb-phone:hover {
+  color: var(--red);
+}
+.tb-list {
+  display: grid;
+  gap: 4px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.tb-list a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.tb-list a:hover {
+  color: var(--red-ink);
+  text-decoration-color: var(--red);
+}
+
+.tb-strip {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 10.5px;
+  color: var(--graphite);
+}
+.tb-field {
+  flex: 1 1 auto;
+  padding: 10px 14px;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+.tb-field b {
+  color: var(--red-ink);
+  font-weight: 700;
+}
+.tb-field--grow {
+  flex-grow: 4;
+  white-space: normal;
+}
+.tb-top {
+  border-right: 0;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease);
+}
+.tb-top:hover {
+  background: var(--red);
+  color: #fff;
 }
 .site-footer__credit {
-  font-size: 11px;
+  font-size: 10.5px;
 }
 .site-footer__credit a {
-  color: var(--yellow);
+  color: var(--red-ink);
+  font-weight: 700;
+}
+
+@media (min-width: 676px) {
+  .title-block {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tb-cell--brand,
+  .tb-strip {
+    grid-column: 1 / -1;
+  }
+  .tb-cell:nth-child(2) {
+    border-right: 1px solid var(--ink);
+  }
+}
+@media (min-width: 1151px) {
+  .title-block {
+    grid-template-columns: 1.35fr 1fr 1fr 0.9fr;
+  }
+  .tb-cell--brand {
+    grid-column: auto;
+  }
+  .tb-cell {
+    border-right: 1px solid var(--ink);
+  }
+  .tb-cell:nth-child(4) {
+    border-right: 0;
+  }
+  .tb-field {
+    border-bottom: 0;
+  }
 }
 
 /* Red, like the coil spring, so it never runs into the black footer. */

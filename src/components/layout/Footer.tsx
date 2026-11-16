@@ -1,44 +1,60 @@
-import Link from "next/link";
 import FooterCredit from "@/components/layout/FooterCredit";
+import { SheetIndex, SheetNumber } from "@/components/layout/FooterIndex";
+import Coil from "@/components/ui/Coil";
+import Shock from "@/components/ui/Shock";
 import { contactInfo, footerServices } from "@/data/contact";
-import { navItems } from "@/data/navigation";
-import { toSentenceCase } from "@/lib/text";
+import { homeTagline } from "@/data/home";
+
+// The footer closes every page like the title block in the corner of an
+// engineering drawing: ruled fields for the workshop, an index of every
+// sheet (page), contact details, and a strip of small fields along the
+// bottom. Above it, the shock and wordmark from the home hero spring out
+// as the footer scrolls in, so the page ends the way it starts.
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <p className="site-footer__mark" aria-hidden="true">
-          <span className="spring-type" data-spring="expand">
-            Ride Dynamics
-          </span>
-        </p>
+        <div className="footer-mark" data-spring-group aria-hidden="true">
+          <p className="footer-mark__meta mono">
+            <span>End of sheet</span>
+            <span>Ride Dynamics · Yatala QLD</span>
+          </p>
+          <Shock coils={14} className="footer-mark__shock" />
+          <p className="footer-mark__word">
+            <span className="spring-type" data-spring="expand">
+              Ride Dynamics
+            </span>
+          </p>
+        </div>
 
-        <div className="site-footer__cols">
-          <div>
-            <p className="mono label">The workshop</p>
-            <ul className="site-footer__services">
+        <div className="title-block">
+          <div className="tb-cell tb-cell--brand">
+            <p className="tb-label mono">Workshop</p>
+            <p className="tb-brand">
+              <Coil />
+              <span>Ride Dynamics</span>
+            </p>
+            <p className="tb-tagline">{homeTagline}.</p>
+            <ul className="tb-services mono">
               {footerServices.map((service) => (
                 <li key={service}>{service}</li>
               ))}
             </ul>
           </div>
-          <nav aria-label="Footer">
-            <p className="mono label">Pages</p>
-            <ul>
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{toSentenceCase(item.label)}</Link>
-                </li>
-              ))}
-            </ul>
+
+          <nav className="tb-cell tb-cell--index" aria-label="Footer">
+            <p className="tb-label mono">Sheet index</p>
+            <SheetIndex />
           </nav>
-          <div>
-            <p className="mono label">Contact</p>
-            <ul>
-              <li>
-                <a href={contactInfo.phoneHref}>{contactInfo.phone}</a>
-              </li>
+
+          <div className="tb-cell">
+            <p className="tb-label mono">Call</p>
+            <a className="tb-phone" href={contactInfo.phoneHref}>
+              {contactInfo.phone}
+            </a>
+            <p className="tb-label mono tb-label--gap">Write</p>
+            <ul className="tb-list">
               {contactInfo.emails.map((email) => (
                 <li key={email}>
                   <a href={`mailto:${email}`}>{email}</a>
@@ -46,24 +62,31 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          <div>
-            <p className="mono label">Visit</p>
-            <address>
+
+          <div className="tb-cell">
+            <p className="tb-label mono">Visit</p>
+            <address className="tb-list">
               {contactInfo.address.map((line) => (
                 <span className="block" key={line}>
                   {line}
                 </span>
               ))}
             </address>
-            <p className="mono site-footer__abn">ABN {contactInfo.abn}</p>
           </div>
-        </div>
 
-        <div className="site-footer__legal">
-          <FooterCredit builtInYear={new Date().getFullYear()} />
-          <a href="#main" className="mono">
-            Back to the top ↑
-          </a>
+          <div className="tb-strip mono">
+            <span className="tb-field">ABN {contactInfo.abn}</span>
+            <span className="tb-field">Gold Coast · Yatala QLD</span>
+            <span className="tb-field">
+              <SheetNumber />
+            </span>
+            <span className="tb-field tb-field--grow">
+              <FooterCredit builtInYear={new Date().getFullYear()} />
+            </span>
+            <a className="tb-field tb-top" href="#main">
+              Back to top ↑
+            </a>
+          </div>
         </div>
       </div>
     </footer>
