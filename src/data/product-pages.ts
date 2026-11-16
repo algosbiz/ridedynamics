@@ -1,10 +1,11 @@
 import type { PageImage } from "@/types";
 import {
   suspensionBottomImages,
+  suspensionCartridgeKitImage,
+  suspensionForkInternalsImage,
   suspensionLogo,
   suspensionParagraphs,
-  suspensionSideImages,
-  suspensionSpringsImage,
+  suspensionRearShockImage,
 } from "@/data/suspension";
 import {
   brakesDetailImages,
@@ -63,10 +64,11 @@ export const suspensionPage: ProductPageContent = {
   story: suspensionParagraphs.slice(0, -1),
   storeLine: lastOf(suspensionParagraphs),
   range: [
-    { image: suspensionSideImages[0], title: "Rear shock absorbers", kicker: "Shocks" },
-    { image: suspensionSideImages[1], title: "Fork internals", kicker: "Forks" },
-    { image: suspensionSideImages[2], title: "Fork cartridges", kicker: "Cartridges" },
-    { image: suspensionSpringsImage, title: "Suspension springs", kicker: "Springs" },
+    { image: suspensionRearShockImage, title: "Rear shock absorbers", kicker: "Shocks" },
+    { image: suspensionForkInternalsImage, title: "Fork internals", kicker: "Forks" },
+    { image: suspensionCartridgeKitImage, title: "Fork cartridges", kicker: "Cartridges" },
+    // No separate springs photo yet; the cartridge kit photo shows springs too.
+    { image: suspensionCartridgeKitImage, title: "Suspension springs", kicker: "Springs" },
   ],
   gallery: suspensionBottomImages,
   specs: [

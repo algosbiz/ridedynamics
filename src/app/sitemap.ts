@@ -12,9 +12,10 @@ import { servicesBottomImages, servicesSideImages } from "@/data/services";
 import { site } from "@/data/site";
 import {
   suspensionBottomImages,
+  suspensionCartridgeKitImage,
+  suspensionForkInternalsImage,
   suspensionLogo,
-  suspensionSideImages,
-  suspensionSpringsImage,
+  suspensionRearShockImage,
 } from "@/data/suspension";
 
 // Next.js turns this file into /sitemap.xml automatically.
@@ -48,9 +49,10 @@ const imagesByPage: Record<string, string[]> = {
   "/suspension-parts": [
     suspensionLogo.src,
     SUSPENSION_UNIT,
-    ...suspensionSideImages.map((image) => image.src),
+    suspensionRearShockImage.src,
+    suspensionForkInternalsImage.src,
+    suspensionCartridgeKitImage.src,
     ...suspensionBottomImages.map((image) => image.src),
-    suspensionSpringsImage.src,
   ],
   "/brake-components": [
     brakesLogo.src,

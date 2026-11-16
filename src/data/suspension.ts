@@ -34,32 +34,34 @@ export const suspensionBottomImages: PageImage[] = [
   },
 ];
 
-// The product pictures down the right-hand side. These sit on a light
-// background on the original site, so the page draws them in a white box.
-export const suspensionSideImages: PageImage[] = [
-  {
-    src: "/images/suspension/k-tech-shock-absorber.png",
-    alt: "K-Tech rear shock absorber",
-    width: 158,
-    height: 158,
-  },
-  {
-    src: "/images/suspension/k-tech-fork-internals.jpg",
-    alt: "K-Tech fork internals",
-    width: 158,
-    height: 131,
-  },
-  {
-    src: "/images/suspension/k-tech-cartridge.jpg",
-    alt: "K-Tech fork cartridge",
-    width: 158,
-    height: 118,
-  },
-];
+// The product photos. These sit on a light background on the original
+// site, so the page draws them in a white box.
+//
+// The file names came over from the old site and do not match what the
+// photos show, so go by the comment above each one, not the file name.
+// The names are kept because the files may already be indexed at these
+// addresses. k-tech-shock-absorber.png is a steering damper, a part this
+// page does not list, so it is not used here.
 
-export const suspensionSpringsImage: PageImage = {
+// A complete rear shock with its red spring.
+export const suspensionRearShockImage: PageImage = {
+  src: "/images/suspension/k-tech-cartridge.jpg",
+  alt: "K-Tech rear shock absorber with red spring",
+  width: 158,
+  height: 118,
+};
+
+export const suspensionForkInternalsImage: PageImage = {
+  src: "/images/suspension/k-tech-fork-internals.jpg",
+  alt: "K-Tech fork internals",
+  width: 158,
+  height: 131,
+};
+
+// Two fork cartridges with their springs and a fitting tool.
+export const suspensionCartridgeKitImage: PageImage = {
   src: "/images/suspension/k-tech-springs.jpg",
-  alt: "K-Tech suspension springs",
+  alt: "K-Tech fork cartridges with springs",
   width: 264,
   height: 147,
 };

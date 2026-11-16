@@ -63,7 +63,7 @@ export default function ProductPage({
           className={`rd-range-grid ${content.range.length === 4 ? "rd-range-grid--four" : ""}`}
         >
           {content.range.map((item, index) => (
-            <li className="rd-range-item" key={item.image.src} data-reveal>
+            <li className="rd-range-item" key={item.title} data-reveal>
               <figure className="rd-range-swatch m-surface">
                 <div className="rd-range-window">
                   <Image
