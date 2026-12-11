@@ -5,9 +5,12 @@
 //   - a model file exists (ModelStage checks this at build time)
 //   - the screen is wide (851px+) and the visitor has not asked for
 //     reduced motion
-//   - the viewer has scrolled close to the screen
-// Otherwise the still picture simply stays, which is also what search
-// engines, phones and anyone without WebGL see.
+//   - the visitor asks for it: the "Turn in 3D" button, or moving the
+//     pointer onto the picture
+// Waiting for that keeps three.js (about 1.3 s of main-thread work on a
+// slow machine) out of the page load. Otherwise the still picture simply
+// stays, which is also what search engines, phones and anyone without
+// WebGL see.
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
@@ -50,13 +53,15 @@ export default function ModelViewer({
   const frameRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewerRef = useRef<Viewer | null>(null);
-  const [ready, setReady] = useState(false);
+  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "failed">("idle");
+  const [wanted, setWanted] = useState(false);
   const enabled = useSyncExternalStore(subscribe, canUse3D, notOnServer);
+  const ready = status === "ready";
 
   useEffect(() => {
     const frameEl = frameRef.current;
     const canvas = canvasRef.current;
-    if (!model || !enabled || !frameEl || !canvas) return;
+    if (!model || !enabled || !wanted || !frameEl || !canvas) return;
 
     let disposed = false;
     let onScreen = false;
@@ -66,9 +71,10 @@ export default function ModelViewer({
       viewerRef.current?.setActive(onScreen && document.visibilityState === "visible");
 
     const load = async () => {
+      setStatus("loading");
       try {
         const response = await fetch(model, { signal: controller.signal });
-        if (!response.ok) return; // no model yet: keep the still picture
+        if (!response.ok) throw new Error(`model ${response.status}`);
         const buffer = await response.arrayBuffer();
         const { createViewer } = await import("@/lib/three-viewer");
         if (disposed) return;
@@ -78,22 +84,20 @@ export default function ModelViewer({
           return;
         }
         viewerRef.current = viewer;
-        setReady(true);
+        setStatus("ready");
         syncActive();
       } catch (error) {
         // Network error, no WebGL, or a broken file: the still picture stays.
-        if (!disposed) console.warn("3D viewer unavailable, showing still image.", error);
+        if (disposed) return;
+        setStatus("failed");
+        console.warn("3D viewer unavailable, showing still image.", error);
       }
     };
 
-    let requested = false;
+    load();
     const observer = new IntersectionObserver(
       ([entry]) => {
         onScreen = entry.isIntersecting;
-        if (onScreen && !requested) {
-          requested = true;
-          load();
-        }
         syncActive();
       },
       { rootMargin: "200px 0px" },
@@ -108,9 +112,9 @@ export default function ModelViewer({
       document.removeEventListener("visibilitychange", syncActive);
       viewerRef.current?.dispose();
       viewerRef.current = null;
-      setReady(false);
+      setStatus("idle");
     };
-  }, [model, enabled]);
+  }, [model, enabled, wanted]);
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (!viewerRef.current) return;
@@ -129,6 +133,9 @@ export default function ModelViewer({
       className={className}
       role="group"
       aria-label={label}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setWanted(true);
+      }}
     >
       <div
         className={`absolute inset-0 flex items-center justify-center transition-opacity duration-500 ease-rd ${
@@ -177,6 +184,21 @@ export default function ModelViewer({
         <p className="pointer-events-none absolute right-0 bottom-0 left-0 text-center font-mono text-[12px] tracking-[0.08em] text-rd-graphite uppercase">
           Drag to turn
         </p>
+      )}
+
+      {model && enabled && !ready && (
+        <button
+          type="button"
+          onClick={() => setWanted(true)}
+          disabled={status !== "idle"}
+          className="absolute bottom-3 left-1/2 min-h-[44px] -translate-x-1/2 cursor-pointer bg-rd-ink px-4 font-mono text-[12px] tracking-[0.06em] text-rd-paper uppercase transition-colors duration-200 hover:bg-rd-red disabled:cursor-not-allowed disabled:opacity-80 disabled:hover:bg-rd-ink"
+        >
+          {status === "loading"
+            ? "Loading 3D…"
+            : status === "failed"
+              ? "3D view unavailable"
+              : "Turn in 3D"}
+        </button>
       )}
     </div>
   );
