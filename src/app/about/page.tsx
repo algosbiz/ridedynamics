@@ -77,7 +77,6 @@ export default function AboutPage() {
       <section id="story" className="section logbook" aria-labelledby="story-title">
         <div className="logbook__head">
           <SectionHead
-            index="01"
             kicker="Logbook"
             title="How we got here"
             id="story-title"
@@ -85,9 +84,8 @@ export default function AboutPage() {
         </div>
         <ol className="logbook__entries">
           {aboutParagraphs.map((text, index) => (
-            <li className="logbook__entry" key={log[index].title} data-reveal>
+            <li className="logbook__entry" key={log[index].title}>
               <p className="logbook__stamp mono">
-                <span>Entry {String(index + 1).padStart(2, "0")}</span>
                 <span>{log[index].stamp}</span>
               </p>
               <h3 className="logbook__title">{log[index].title}</h3>
@@ -99,7 +97,6 @@ export default function AboutPage() {
 
       <section className="section pinboard-section" aria-labelledby="gallery-title">
         <SectionHead
-          index="02"
           kicker="On the bench"
           title="Suspension work"
           id="gallery-title"

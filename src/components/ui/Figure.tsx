@@ -29,7 +29,6 @@ export default function Figure({
     <figure
       className={`print ${className}`}
       style={{ "--tilt": `${tilt}deg`, "--w": image.width } as React.CSSProperties}
-      data-reveal
     >
       <span className="print__tape" aria-hidden="true" />
       <Image

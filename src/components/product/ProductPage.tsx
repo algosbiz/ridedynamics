@@ -57,7 +57,6 @@ export default function ProductPage({
 
       <section id="range" className="section" aria-labelledby="range-title">
         <SectionHead
-          index="01"
           kicker="Parts list"
           title={`${brand} parts we stock`}
           id="range-title"
@@ -69,10 +68,9 @@ export default function ProductPage({
         <ol
           className={`parts ${content.range.length === 4 ? "parts--four" : ""}`}
         >
-          {content.range.map((item, index) => (
-            <li className="part" key={item.title} data-reveal>
+          {content.range.map((item) => (
+            <li className="part" key={item.title}>
               <p className="part__head mono">
-                <span>Item {String(index + 1).padStart(2, "0")}</span>
                 <span>{item.kicker}</span>
               </p>
               <div className="part__window">
@@ -95,12 +93,11 @@ export default function ProductPage({
       >
         <div className="story__text">
           <SectionHead
-            index="02"
             kicker={`Why ${brand}`}
             title={content.storyTitle}
             id="story-title"
           />
-          <div className="story__body" data-reveal>
+          <div className="story__body">
             {content.story.map((paragraph, index) => (
               <p className={index === 0 ? "lead" : undefined} key={paragraph}>
                 {paragraph}
@@ -108,7 +105,7 @@ export default function ProductPage({
             ))}
           </div>
         </div>
-        <aside className="datasheet" aria-label={`${brand} at a glance`} data-reveal>
+        <aside className="datasheet" aria-label={`${brand} at a glance`}>
           <p className="datasheet__head mono">
             <span>Datasheet</span>
             <span>{brand}</span>
@@ -143,7 +140,6 @@ export default function ProductPage({
 
       <section className="section" aria-labelledby="faq-title">
         <SectionHead
-          index="03"
           kicker="Questions"
           title="Questions riders ask"
           id="faq-title"

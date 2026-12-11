@@ -12,7 +12,8 @@
 //   data-shock              the CSS shock absorber; in the home hero (and
 //                           in a [data-spring-group], the footer) it
 //                           compresses together with the display type
-//   data-reveal             fades and rises in once, when scrolled to
+//   data-reveal             a section opening (its heading) fades and rises
+//                           in once; content inside sections stays still
 //   data-work-order         the tick boxes are ticked off one by one
 //   data-dim                a dimension line that draws itself out
 //

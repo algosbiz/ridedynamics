@@ -15,7 +15,6 @@ import {
   homeIntro,
   homeLead,
   homeStoreLead,
-  homeStoreNote,
   homeTagline,
 } from "@/data/home";
 import {
@@ -105,8 +104,8 @@ export default function HomePage() {
 
       {/* 01: Intro ----------------------------------------------- */}
       <section className="section home-intro" aria-labelledby="intro-title">
-        <p className="mono label" data-reveal>
-          <span className="section-head__index">01</span>First and foremost
+        <p className="mono label">
+          First and foremost
         </p>
         <h2 className="home-intro__statement" id="intro-title" data-reveal>
           A motorcycle suspension tuning shop. Service, repairs and
@@ -114,31 +113,36 @@ export default function HomePage() {
           <span className="hl">all types of motorcycles</span> and all types of
           riding.
         </h2>
-        <div className="home-intro__cols" data-reveal>
+        <div className="home-intro__cols">
           <p>{homeIntro[0]}</p>
           <p>{homeIntro[1]}</p>
         </div>
       </section>
 
       {/* 02: The range ------------------------------------------- */}
+      {/* Suspension gets the big card: Ride Dynamics is "first and
+          foremost a Motorcycle Suspension Tuning Shop". Brakes and
+          lubricants sit beside it, smaller. */}
       <section id="range" className="section" aria-labelledby="range-title">
         <SectionHead
-          index="02"
           kicker="The range"
-          title="Suspension, brakes and lubricants"
+          title="Proven winners the world over"
           id="range-title"
         >
-          <p>{homeStoreNote}</p>
+          <p>{homeIntro[2]}</p>
         </SectionHead>
         <ul className="bins">
           {homeCategories.map((category, index) => {
             const brand = brands[index];
             return (
-              <li className="bin" key={category.href} data-reveal>
+              <li
+                className={`bin ${index === 0 ? "bin--lead" : "bin--side"}`}
+                key={category.href}
+              >
                 <Link href={category.href} className="bin__link">
                   <p className="bin__head mono">
-                    <span>Bin {"ABC"[index]}</span>
                     <span>{brand.brand}</span>
+                    <span>{brand.fact}</span>
                   </p>
                   <div className="bin__window">
                     <Image
@@ -146,11 +150,13 @@ export default function HomePage() {
                       alt={category.alt}
                       width={184}
                       height={281}
-                      sizes="(min-width: 851px) 240px, 50vw"
+                      sizes={index === 0 ? "(min-width: 851px) 320px, 60vw" : "160px"}
                     />
                   </div>
-                  <span className="bin__dim" data-dim aria-hidden="true" />
-                  <h3 className="bin__title">{category.caption.join(" ")}</h3>
+                  {index === 0 && (
+                    <span className="bin__dim" data-dim aria-hidden="true" />
+                  )}
+                  <h3 className="bin__title">{brand.title}</h3>
                   <p className="bin__text">{brand.lead}</p>
                   <span className="bin__more mono" aria-hidden="true">
                     Open sheet <span className="arrow">→</span>
@@ -160,13 +166,15 @@ export default function HomePage() {
             );
           })}
         </ul>
+        {/* The original site's "online store" line only shows while the
+            store link itself is switched on (src/data/navigation.ts). */}
+        {showOnlineStoreLink && <p className="brands__note">{homeStoreLead}</p>}
       </section>
 
       {/* 03: Work order ------------------------------------------ */}
       <section className="section home-jobs" aria-labelledby="jobs-title">
         <div className="home-jobs__head">
           <SectionHead
-            index="03"
             kicker="Work order"
             title="Suspension tuning, first and foremost"
             id="jobs-title"
@@ -189,13 +197,13 @@ export default function HomePage() {
       <section className="workshop" aria-labelledby="workshop-title">
         <div className="workshop__inner">
           <p className="mono label">
-            <span className="section-head__index">04</span>The workshop
+            The workshop
           </p>
           <h2 className="workshop__title" id="workshop-title">
             <span className="spring-type">Built on our own racing</span>
           </h2>
           <div className="workshop__grid">
-            <figure className="print print--dark" data-reveal>
+            <figure className="print print--dark">
               <span className="print__tape" aria-hidden="true" />
               <Image
                 src="/images/home/ride-dynamics-racing-suspension-gold-coast.jpg"
@@ -208,7 +216,7 @@ export default function HomePage() {
                 <b>Fig. 01</b> Racing suspension, Gold Coast
               </figcaption>
             </figure>
-            <blockquote className="workshop__quote" data-reveal>
+            <blockquote className="workshop__quote">
               <p>
                 “We use everything ourselves, giving us the confidence to
                 provide our customers with the best service and advice
@@ -216,7 +224,7 @@ export default function HomePage() {
               </p>
               <footer className="mono">Ride Dynamics</footer>
             </blockquote>
-            <figure className="print print--dark print--tall" data-reveal>
+            <figure className="print print--dark print--tall">
               <span className="print__tape" aria-hidden="true" />
               <Image
                 {...servicesSideImages[2]}
@@ -227,7 +235,7 @@ export default function HomePage() {
                 <b>Fig. 02</b> On the bench
               </figcaption>
             </figure>
-            <div className="workshop__story" data-reveal>
+            <div className="workshop__story">
               <p>{aboutParagraphs[0].split(". ").slice(0, 2).join(". ")}.</p>
               <Link href="/about" className="link link--light">
                 About Ride Dynamics
@@ -237,52 +245,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 05: Brands ---------------------------------------------- */}
-      <section className="section" aria-labelledby="brands-title">
-        <SectionHead
-          index="05"
-          kicker="Our brands"
-          title="Proven winners the world over"
-          id="brands-title"
-        />
-        <ul className="brands">
-          {brands.map((brand, index) => (
-            <li key={brand.brand} data-reveal>
-              <Link className="brand-row" href={homeCategories[index].href}>
-                <span className="brand-row__no mono" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="brand-row__name">{brand.brand}</span>
-                <span className="brand-row__meta">
-                  <span className="brand-row__title">{brand.title}</span>
-                  <span className="brand-row__fact mono">{brand.fact}</span>
-                </span>
-                <span
-                  className={`brand-row__logo ${brand.logoOnDark ? "brand-row__logo--dark" : ""}`}
-                  aria-hidden="true"
-                >
-                  <Image {...brand.logo} alt="" sizes="200px" />
-                </span>
-                <span className="brand-row__arrow" aria-hidden="true">
-                  →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        {/* The original site's "online store" line only shows while the
-            store link itself is switched on (src/data/navigation.ts). */}
-        {showOnlineStoreLink && (
-          <p className="brands__note" data-reveal>
-            {homeStoreLead}
-          </p>
-        )}
-      </section>
-
-      {/* 06: FAQ ------------------------------------------------- */}
+      {/* 05: FAQ ------------------------------------------------- */}
       <section className="section home-faq" aria-labelledby="faq-title">
         <SectionHead
-          index="06"
           kicker="Questions"
           title="Before you ask"
           id="faq-title"
@@ -292,11 +257,11 @@ export default function HomePage() {
         <Faq items={faq} />
       </section>
 
-      {/* 07: Contact --------------------------------------------- */}
+      {/* 06: Contact --------------------------------------------- */}
       <section id="contact" className="section home-contact" aria-labelledby="contact-title">
         <div className="home-contact__head">
           <p className="mono label">
-            <span className="section-head__index">07</span>Book it in
+            Book it in
           </p>
           <h2 className="home-contact__title" id="contact-title">
             Bring the bike. <span className="hl">We’ll sort the ride.</span>

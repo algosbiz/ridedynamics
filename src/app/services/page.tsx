@@ -75,7 +75,6 @@ export default function ServicesPage() {
 
       <section id="list" className="section" aria-labelledby="list-title">
         <SectionHead
-          index="01"
           kicker="Work order"
           title="Ten jobs, done properly"
           id="list-title"
@@ -116,7 +115,6 @@ export default function ServicesPage() {
         aria-labelledby="workshop-title"
       >
         <SectionHead
-          index="02"
           kicker="The workshop"
           title="Suspension. Brakes. Custom builds."
           id="workshop-title"

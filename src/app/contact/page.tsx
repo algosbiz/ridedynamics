@@ -53,14 +53,13 @@ export default function ContactPage() {
       >
         <div className="contact-sheet__form">
           <SectionHead
-            index="01"
             kicker="Enquiry"
             title="Tell us about your bike"
             id="enquiry-title"
           />
           <ContactForm />
         </div>
-        <aside className="datasheet" aria-labelledby="details-title" data-reveal>
+        <aside className="datasheet" aria-labelledby="details-title">
           <p className="datasheet__head mono">
             <span id="details-title">Details</span>
             <span>Ride Dynamics</span>

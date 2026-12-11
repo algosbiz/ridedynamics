@@ -29,7 +29,7 @@
   --ease-rd: cubic-bezier(0.22, 1, 0.36, 1);
 
   --font-sans: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
+  --font-mono: var(--font-typewriter), "Courier New", ui-monospace, monospace;
   --font-plain: var(--font-archivo), Arial, sans-serif;
 
   --breakpoint-tablet: 676px;

@@ -16,9 +16,9 @@
    ========================================================= */
 .mono {
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
@@ -116,18 +116,6 @@ address {
   gap: 10px;
 }
 
-.section-head__index {
-  display: inline-grid;
-  place-items: center;
-  min-width: 30px;
-  height: 22px;
-  padding-inline: 6px;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-}
 
 .section-head__title {
   font-size: clamp(34px, 5vw, 74px);
@@ -169,7 +157,7 @@ address {
   padding-right: 0;
 }
 .sheet-head b {
-  color: var(--red-ink);
+  color: var(--ink);
   font-weight: 700;
 }
 .sheet-head__wide {
@@ -212,16 +200,10 @@ address {
     color 0.25s var(--ease),
     transform 0.25s var(--ease);
 }
-.btn::after {
-  content: "→";
-  font-family: var(--font-mono);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
+/* No arrow on buttons: arrows are kept for the cards and rows that open
+   another page (bins, parts menu), where they mean "goes somewhere". */
 .btn:hover {
   background: var(--ink);
-}
-.btn:hover::after {
-  transform: translateX(4px);
 }
 .btn:active {
   transform: translateY(1px);
@@ -256,11 +238,11 @@ address {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 5px;
-  text-decoration-color: var(--red);
-  transition: color 0.2s var(--ease);
+  transition: text-decoration-thickness 0.2s var(--ease);
 }
+/* Hover thickens the underline: feedback without spending the accent. */
 .link:hover {
-  color: var(--red-ink);
+  text-decoration-thickness: 3px;
 }
 .link--light {
   color: var(--paper);
@@ -464,7 +446,7 @@ address {
   border-left: 1px solid rgb(255 255 255 / 0.35);
   font-family: var(--font-mono);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.04em;
 }
 
@@ -483,7 +465,7 @@ address {
 .site-header__toggle .label {
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: inherit;
@@ -599,7 +581,7 @@ address {
   line-height: 1.5;
 }
 .parts-panel__intro .mono {
-  color: var(--red-ink);
+  color: var(--graphite);
 }
 .parts-panel__list {
   display: grid;
@@ -640,17 +622,14 @@ address {
   box-shadow: 3px 3px 0 var(--ink);
 }
 .part-link[aria-current="page"] {
-  box-shadow: inset 0 -3px 0 var(--red);
+  box-shadow: inset 0 -3px 0 var(--ink);
 }
 .part-link__window {
   display: grid;
   place-items: center;
   height: 92px;
   padding: 6px;
-  background:
-    linear-gradient(rgb(21 21 21 / 0.05) 1px, transparent 1px) 0 0 / 12px 12px,
-    linear-gradient(90deg, rgb(21 21 21 / 0.05) 1px, transparent 1px) 0 0 / 12px 12px,
-    #fff;
+  background: #fff;
 }
 .part-link__window img {
   max-height: 80px;
@@ -668,7 +647,7 @@ address {
   color: var(--graphite);
 }
 .part-link__head span {
-  color: var(--red-ink);
+  color: var(--ink);
   font-weight: 700;
 }
 .part-link__title {
@@ -825,7 +804,7 @@ address {
   .travel__label,
   .travel__value {
     writing-mode: vertical-rl;
-    font-size: 10px;
+    font-size: 11.5px;
     color: var(--graphite);
   }
   .travel__label {
@@ -931,7 +910,7 @@ address {
 }
 .tb-label {
   color: var(--graphite);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 .tb-label--gap {
   margin-top: 14px;
@@ -961,7 +940,7 @@ address {
 .tb-services li {
   padding: 3px 8px;
   border: 1px solid var(--ink);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 .tb-services li:first-child {
   background: var(--yellow);
@@ -988,23 +967,23 @@ address {
 }
 .sheet-index .mono {
   color: var(--graphite);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 .sheet-index a:hover {
-  color: var(--red-ink);
   padding-left: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.sheet-index a[aria-current="page"] .mono,
 .sheet-index a[aria-current="page"] {
-  color: var(--red-ink);
+  font-weight: 800;
 }
 .sheet-index__here,
 .sheet-index a[aria-current="page"] .sheet-index__here {
   margin-left: auto;
-  padding: 1px 6px;
-  background: var(--red);
-  color: #fff;
-  font-size: 9.5px;
+  padding: 2px 7px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
 }
 
 .tb-phone {
@@ -1037,14 +1016,14 @@ address {
   overflow-wrap: anywhere;
 }
 .tb-list a:hover {
-  color: var(--red-ink);
-  text-decoration-color: var(--red);
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 2px;
 }
 
 .tb-strip {
   display: flex;
   flex-wrap: wrap;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--graphite);
 }
 .tb-field {
@@ -1058,7 +1037,7 @@ address {
   white-space: nowrap;
 }
 .tb-field b {
-  color: var(--red-ink);
+  color: var(--ink);
   font-weight: 700;
 }
 .tb-field--grow {
@@ -1078,14 +1057,16 @@ address {
   color: #fff;
 }
 .site-footer__credit {
-  font-size: 10.5px;
+  font-size: 12px;
 }
 .site-footer__credit a {
   display: inline-block;
   padding-block: 14px;
   margin-block: -14px;
-  color: var(--red-ink);
+  color: var(--ink);
   font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (min-width: 676px) {
@@ -1270,7 +1251,7 @@ address {
   gap: 8px;
 }
 .home-hero__scale span {
-  color: var(--red-ink);
+  color: var(--graphite);
 }
 @media (min-width: 851px) {
   .home-hero__foot {
@@ -1397,7 +1378,8 @@ address {
   text-decoration: none;
 }
 .sheet-hero__crumbs a:hover {
-  color: var(--red-ink);
+  color: var(--ink);
+  text-decoration: underline;
 }
 .sheet-hero__title {
   display: flex;
@@ -1409,7 +1391,7 @@ address {
 .sheet-hero__eyebrow {
   order: -1;
   margin-bottom: 18px;
-  color: var(--red-ink);
+  color: var(--graphite);
   line-height: 1.4;
 }
 .sheet-hero__title {
@@ -1474,7 +1456,7 @@ address {
   position: absolute;
   width: 22px;
   height: 22px;
-  border-color: var(--red);
+  border-color: var(--ink);
   border-style: solid;
   border-width: 0;
 }
@@ -1520,7 +1502,7 @@ address {
 }
 .plate__caption b,
 .print figcaption b {
-  color: var(--red-ink);
+  color: var(--ink);
   font-weight: 700;
   margin-right: 6px;
 }
@@ -1532,9 +1514,12 @@ address {
   display: grid;
   gap: 20px;
 }
-@media (min-width: 676px) {
+@media (min-width: 851px) {
   .bins {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .bin--lead {
+    grid-row: span 2;
   }
 }
 .bin__link {
@@ -1559,7 +1544,7 @@ address {
 }
 .bin__head span:first-child,
 .part__head span:first-child {
-  color: var(--red-ink);
+  color: var(--ink);
   font-weight: 700;
 }
 .bin__window {
@@ -1567,9 +1552,7 @@ address {
   place-items: center;
   aspect-ratio: 4 / 3.4;
   padding: 18px;
-  background:
-    var(--grid),
-    #fff;
+  background: #fff;
   overflow: hidden;
 }
 .bin__window img {
@@ -1595,6 +1578,51 @@ address {
   height: 1px;
   background: var(--line-strong);
 }
+/* The lead card (suspension) */
+.bin--lead .bin__window {
+  aspect-ratio: auto;
+  flex: 1 1 300px;
+  min-height: 300px;
+}
+.bin--lead .bin__title {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.bin--lead .bin__text {
+  font-size: 17px;
+  max-width: 46ch;
+}
+
+/* The two smaller cards: picture on the left, words on the right */
+.bin--side .bin__link {
+  display: grid;
+  grid-template-columns: minmax(110px, 36%) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "head head"
+    "win title"
+    "win text"
+    "win more";
+}
+.bin--side .bin__head {
+  grid-area: head;
+}
+.bin--side .bin__window {
+  grid-area: win;
+  aspect-ratio: auto;
+  min-height: 190px;
+  padding: 14px;
+  border-right: 1px solid var(--line);
+}
+.bin--side .bin__title {
+  grid-area: title;
+}
+.bin--side .bin__text {
+  grid-area: text;
+}
+.bin--side .bin__more {
+  grid-area: more;
+}
+
 .bin__title {
   padding: 14px 14px 0;
   font-size: clamp(22px, 2vw, 28px);
@@ -1612,7 +1640,7 @@ address {
 .bin__more {
   margin-top: auto;
   padding: 22px 14px 14px;
-  color: var(--red-ink);
+  color: var(--ink);
   font-weight: 700;
 }
 .bin__more .arrow {
@@ -1699,7 +1727,7 @@ address {
   width: 22px;
   height: 22px;
   fill: none;
-  stroke: var(--red);
+  stroke: var(--ink);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1765,7 +1793,7 @@ address {
 }
 .print figcaption {
   padding: 10px 2px 12px;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.4;
   color: var(--graphite);
 }
@@ -1796,9 +1824,7 @@ address {
   gap: clamp(36px, 5vw, 64px) clamp(20px, 3vw, 44px);
   align-items: start;
   padding: clamp(28px, 4vw, 56px);
-  background:
-    var(--grid),
-    color-mix(in srgb, var(--paper) 70%, #d9d6cc);
+  background: color-mix(in srgb, var(--paper) 70%, #d9d6cc);
   border: 1px solid var(--line-strong);
 }
 .pinboard--two,
@@ -1852,7 +1878,7 @@ address {
 .spec dt {
   color: var(--graphite);
   padding-top: 3px;
-  font-size: 10.5px;
+  font-size: 12px;
 }
 .spec dd {
   font-size: 15.5px;
@@ -1861,11 +1887,10 @@ address {
 }
 .spec a {
   text-decoration: underline;
-  text-decoration-color: var(--red);
   text-underline-offset: 4px;
 }
 .spec a:hover {
-  color: var(--red-ink);
+  text-decoration-thickness: 2px;
 }
 .stack {
   display: grid;
@@ -1880,15 +1905,6 @@ address {
   color: var(--paper);
   overflow: hidden;
 }
-.workshop::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(rgb(236 235 229 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, rgb(236 235 229 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px;
-  mask: radial-gradient(ellipse at 70% 30%, #000, transparent 75%);
-}
 .workshop__inner {
   position: relative;
   max-width: var(--max);
@@ -1897,10 +1913,6 @@ address {
 }
 .workshop .label {
   color: var(--color-rd-muted);
-}
-.workshop .section-head__index {
-  background: var(--red);
-  color: #fff;
 }
 .workshop__title {
   margin-block: 22px clamp(48px, 6vw, 88px);
@@ -1949,112 +1961,7 @@ address {
   }
 }
 
-.brands {
-  border-bottom: 1px solid var(--ink);
-}
-.brand-row {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) 30px;
-  align-items: center;
-  gap: 10px 16px;
-  padding: clamp(18px, 2.4vw, 30px) 0;
-  border-top: 1px solid var(--ink);
-  text-decoration: none;
-  transition: color 0.3s var(--ease);
-}
-.brand-row__no {
-  color: var(--graphite);
-}
-.brand-row__name {
-  /* "ACCOSSATO", the longest, is 8.19em wide at full width */
-  font-size: min(calc((var(--fit-w) - 100px) / 8.4), 128px);
-  font-weight: 850;
-  font-stretch: 125%;
-  line-height: 0.86;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: clip;
-  transition:
-    font-stretch 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
-    color 0.3s var(--ease);
-}
-.brand-row__meta {
-  grid-column: 2;
-  display: grid;
-  gap: 4px;
-}
-.brand-row__title {
-  font-size: 18px;
-  font-weight: 700;
-}
-.brand-row__fact {
-  color: var(--graphite);
-  font-size: 11px;
-  text-transform: none;
-  letter-spacing: 0.02em;
-}
-.brand-row__logo {
-  display: none;
-}
-.brand-row__arrow {
-  grid-column: 3;
-  grid-row: 1;
-  font-size: 26px;
-  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-@media (min-width: 851px) {
-  .brand-row {
-    grid-template-columns: 44px minmax(0, 1fr) 150px 40px;
-    column-gap: 28px;
-  }
-  .brand-row__meta {
-    grid-column: 2;
-    grid-row: 2;
-  }
-  .brand-row__arrow {
-    grid-column: 4;
-    grid-row: 1;
-  }
-  .brand-row__logo {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-    display: grid;
-    place-items: center;
-    height: 70px;
-    padding: 10px 14px;
-    background: #fff;
-    border: 1px solid var(--line);
-    filter: grayscale(1);
-    opacity: 0.7;
-    transition:
-      filter 0.4s var(--ease),
-      opacity 0.4s var(--ease);
-  }
-  .brand-row__logo--dark {
-    background: #000;
-  }
-  .brand-row__logo img {
-    max-height: 48px;
-    max-width: 100%;
-    width: auto;
-    object-fit: contain;
-  }
-}
-@media (hover: hover) {
-  .brand-row:hover .brand-row__name {
-    font-stretch: 82%;
-    color: var(--red);
-  }
-  .brand-row:hover .brand-row__arrow {
-    transform: translateX(8px);
-  }
-  .brand-row:hover .brand-row__logo {
-    filter: none;
-    opacity: 1;
-  }
-}
+
 .brands__note {
   margin-top: 28px;
   color: var(--graphite);
@@ -2071,7 +1978,7 @@ address {
 }
 .faq__item summary {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 28px;
+  grid-template-columns: minmax(0, 1fr) 28px;
   align-items: center;
   gap: 14px;
   padding: 22px 0;
@@ -2080,10 +1987,6 @@ address {
 }
 .faq__item summary::-webkit-details-marker {
   display: none;
-}
-.faq__q {
-  color: var(--red-ink);
-  font-weight: 700;
 }
 .faq__question {
   font-size: clamp(18px, 1.7vw, 23px);
@@ -2122,10 +2025,11 @@ address {
   rotate: 0deg;
 }
 .faq__item summary:hover .faq__question {
-  color: var(--red-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .faq__answer {
-  padding: 0 42px 26px 58px;
+  padding: 0 42px 26px 0;
   color: var(--graphite);
   font-size: 16.5px;
   line-height: 1.65;
@@ -2231,7 +2135,7 @@ textarea.field__input {
   transition: color 0.25s var(--ease);
 }
 .home-contact__phone .mono {
-  color: var(--red-ink);
+  color: var(--graphite);
 }
 .home-contact__phone:hover {
   color: var(--red);
@@ -2263,7 +2167,8 @@ textarea.field__input {
   text-decoration: none;
 }
 .home-contact__details a:hover {
-  color: var(--red-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .home-contact .form {
   padding: clamp(22px, 3vw, 40px);
@@ -2291,7 +2196,7 @@ textarea.field__input {
   transition: color 0.25s var(--ease);
 }
 .contact-dial__number .mono {
-  color: var(--red-ink);
+  color: var(--graphite);
 }
 .contact-dial__number:hover {
   color: var(--red);
@@ -2406,11 +2311,11 @@ textarea.field__input {
 }
 .about-portrait figcaption {
   padding: 10px 2px 12px;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--graphite);
 }
 .about-portrait figcaption b {
-  color: var(--red-ink);
+  color: var(--ink);
   margin-right: 6px;
 }
 .about-portrait__emblem {
@@ -2446,8 +2351,8 @@ textarea.field__input {
 }
 .logbook__stamp span:last-child {
   padding: 3px 8px;
-  border: 1.5px solid var(--red);
-  color: var(--red-ink);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
   font-weight: 700;
   rotate: -2deg;
 }
@@ -2545,11 +2450,10 @@ textarea.field__input {
   color: var(--ink);
   font-weight: 650;
   text-decoration: underline;
-  text-decoration-color: var(--red);
   text-underline-offset: 4px;
 }
 .services__outro a:hover {
-  color: var(--red-ink);
+  text-decoration-thickness: 3px;
 }
 
 /* Product pages */

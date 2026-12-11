@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Archivo, Courier_Prime } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./sheet.css";
@@ -19,10 +19,12 @@ const archivo = Archivo({
   display: "swap",
 });
 
-// Typewriter-style labels, as on a workshop setup sheet.
-const jetbrains = JetBrains_Mono({
+// The labels are the typed fields of a workshop setup sheet, so they are
+// set in a real typewriter face rather than a coding font.
+const typewriter = Courier_Prime({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  weight: ["400", "700"],
+  variable: "--font-typewriter",
   display: "swap",
 });
 
@@ -46,7 +48,7 @@ export default function RootLayout({
     <html
       lang={site.lang}
       data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${jetbrains.variable}`}
+      className={`${archivo.variable} ${typewriter.variable}`}
     >
       <body className="flex min-h-screen flex-col">
         {/* Who the business is, for search engines (LocalBusiness). */}
