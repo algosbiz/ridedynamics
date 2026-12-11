@@ -5,8 +5,9 @@
 //   - a model file exists (ModelStage checks this at build time)
 //   - the screen is wide (851px+) and the visitor has not asked for
 //     reduced motion
-//   - the visitor asks for it: the "Turn in 3D" button, or moving the
-//     pointer onto the picture
+//   - the visitor asks for it: the "Turn in 3D" button, or pressing on
+//     the picture. (Not on hover: Chrome sends hover events when the page
+//     moves under a resting cursor, which loaded the model on its own.)
 // Waiting for that keeps three.js (about 1.3 s of main-thread work on a
 // slow machine) out of the page load. Otherwise the still picture simply
 // stays, which is also what search engines, phones and anyone without
@@ -133,9 +134,7 @@ export default function ModelViewer({
       className={className}
       role="group"
       aria-label={label}
-      onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") setWanted(true);
-      }}
+      onPointerDown={() => setWanted(true)}
     >
       <div
         className={`absolute inset-0 flex items-center justify-center transition-opacity duration-500 ease-rd ${
