@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { PageImage } from "@/types";
 
 // A photo pinned to the setup sheet: a white print with a strip of tape
-// and a typewriter caption ("FIG. 03 — ..."). The workshop photos are
+// and a typewriter caption ("FIG. 03 Rebuilt shock"). The workshop photos are
 // small files, so they are shown as prints rather than stretched full
 // width. `tilt` gives the print a slight hand-placed angle.
 

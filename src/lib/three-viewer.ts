@@ -39,6 +39,10 @@ export type Viewer = {
 
 const MAX_PIXEL_RATIO = 1.5;
 const AUTO_SPIN = 0.35; // radians per second while nobody is dragging
+// The invitation turn stops on its own after this long (it eases out over
+// the last second), so nothing on the page moves for more than 5 seconds
+// without the visitor asking for it.
+const AUTO_SPIN_SECONDS = 4.5;
 
 // Reads the JSON chunk at the start of a .glb to see which compression
 // extensions it needs, without parsing the whole file.
@@ -143,6 +147,7 @@ export async function createViewer(
   // The slow turn only invites the first drag. Once the visitor has
   // turned the part themselves it stays where they left it.
   let autoSpin = true;
+  let spunFor = 0; // seconds of invitation turn so far
   let lastX = 0;
   let velocity = 0; // radians per frame from the last drag
   let pointerId = -1;
@@ -186,7 +191,15 @@ export async function createViewer(
     last = now;
     if (!dragging) {
       velocity *= 0.92;
-      turntable.rotation.y += velocity + (autoSpin ? AUTO_SPIN * dt : 0);
+      let spin = 0;
+      if (autoSpin) {
+        spunFor += dt;
+        // full speed, then ease to a stop over the last second
+        const left = AUTO_SPIN_SECONDS - spunFor;
+        spin = AUTO_SPIN * dt * Math.max(0, Math.min(1, left));
+        if (left <= 0) autoSpin = false;
+      }
+      turntable.rotation.y += velocity + spin;
     }
     draw();
     // With nothing moving any more, stop drawing until the next drag.

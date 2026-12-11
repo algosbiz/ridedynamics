@@ -9,6 +9,7 @@ import Shock from "@/components/ui/Shock";
 import WorkOrder from "@/components/ui/WorkOrder";
 import { aboutParagraphs } from "@/data/about";
 import { contactInfo, footerServices } from "@/data/contact";
+import { showOnlineStoreLink } from "@/data/navigation";
 import {
   homeCategories,
   homeIntro,
@@ -51,7 +52,7 @@ const faq = [
 export default function HomePage() {
   return (
     <div className="page home">
-      {/* 00 — Hero ------------------------------------------------ */}
+      {/* 00: Hero ------------------------------------------------ */}
       <section className="home-hero" aria-labelledby="hero-title">
         <div className="sheet-head mono" aria-hidden="true">
           <span>
@@ -102,7 +103,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 01 — Intro ----------------------------------------------- */}
+      {/* 01: Intro ----------------------------------------------- */}
       <section className="section home-intro" aria-labelledby="intro-title">
         <p className="mono label" data-reveal>
           <span className="section-head__index">01</span>First and foremost
@@ -119,7 +120,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 — The range ------------------------------------------- */}
+      {/* 02: The range ------------------------------------------- */}
       <section id="range" className="section" aria-labelledby="range-title">
         <SectionHead
           index="02"
@@ -161,7 +162,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* 03 — Work order ------------------------------------------ */}
+      {/* 03: Work order ------------------------------------------ */}
       <section className="section home-jobs" aria-labelledby="jobs-title">
         <div className="home-jobs__head">
           <SectionHead
@@ -184,7 +185,7 @@ export default function HomePage() {
         />
       </section>
 
-      {/* 04 — Workshop (dark) ------------------------------------- */}
+      {/* 04: Workshop (dark) ------------------------------------- */}
       <section className="workshop" aria-labelledby="workshop-title">
         <div className="workshop__inner">
           <p className="mono label">
@@ -236,7 +237,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 05 — Brands ---------------------------------------------- */}
+      {/* 05: Brands ---------------------------------------------- */}
       <section className="section" aria-labelledby="brands-title">
         <SectionHead
           index="05"
@@ -269,12 +270,16 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-        <p className="brands__note" data-reveal>
-          {homeStoreLead}
-        </p>
+        {/* The original site's "online store" line only shows while the
+            store link itself is switched on (src/data/navigation.ts). */}
+        {showOnlineStoreLink && (
+          <p className="brands__note" data-reveal>
+            {homeStoreLead}
+          </p>
+        )}
       </section>
 
-      {/* 06 — FAQ ------------------------------------------------- */}
+      {/* 06: FAQ ------------------------------------------------- */}
       <section className="section home-faq" aria-labelledby="faq-title">
         <SectionHead
           index="06"
@@ -287,7 +292,7 @@ export default function HomePage() {
         <Faq items={faq} />
       </section>
 
-      {/* 07 — Contact --------------------------------------------- */}
+      {/* 07: Contact --------------------------------------------- */}
       <section id="contact" className="section home-contact" aria-labelledby="contact-title">
         <div className="home-contact__head">
           <p className="mono label">

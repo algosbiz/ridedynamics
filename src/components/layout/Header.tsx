@@ -225,7 +225,6 @@ export default function Header() {
         </nav>
 
         <a className="book" href={contactInfo.phoneHref}>
-          <span className="book__pulse" aria-hidden="true" />
           <span className="book__label">Book in</span>
           <span className="book__phone">{contactInfo.phone}</span>
           <span className="book__icon">{PHONE_ICON}</span>

@@ -14,7 +14,7 @@ export default function ContactForm() {
     const email = String(form.get("email") ?? "").trim();
     const bike = String(form.get("bike") ?? "").trim();
     const message = String(form.get("message") ?? "").trim();
-    const subject = encodeURIComponent(`Ride Dynamics enquiry — ${name}`);
+    const subject = encodeURIComponent(`Ride Dynamics enquiry from ${name}`);
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}${bike ? `\nBike: ${bike}` : ""}\n\n${message}`,
     );
@@ -46,7 +46,7 @@ export default function ContactForm() {
       </label>
       <label className="field form__wide">
         <span className="field__label mono">
-          Bike <span className="field__optional">(make, model, year — optional)</span>
+          Bike <span className="field__optional">(make, model and year, optional)</span>
         </span>
         <input className="field__input" name="bike" maxLength={160} />
       </label>

@@ -1,5 +1,5 @@
 /*
-  Ride Dynamics — "Setup Sheet" components and pages.
+  Ride Dynamics: "Setup Sheet" components and pages.
   Tokens live in globals.css. Breakpoints follow the original site:
   676px (tablet), 851px (laptop) and 1151px (desktop).
 
@@ -246,7 +246,12 @@ address {
   color: var(--ink);
 }
 
+/* Text links are inline-flex with a 44px minimum height so they are
+   comfortable to tap; the underline still sits under the words. */
 .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 650;
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
@@ -309,6 +314,7 @@ address {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  min-height: 44px;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -408,8 +414,8 @@ address {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  height: 40px;
-  min-width: 40px;
+  height: 44px;
+  min-width: 44px;
   padding: 0;
   background: var(--red);
   color: #fff;
@@ -424,7 +430,6 @@ address {
   background: var(--yellow);
   color: var(--ink);
 }
-.book__pulse,
 .book__label,
 .book__phone {
   display: none;
@@ -441,41 +446,12 @@ address {
   .book {
     padding: 0 16px 0 14px;
   }
-  .book__pulse,
   .book__label,
   .book__phone {
     display: inline-block;
   }
   .book__icon {
     display: none;
-  }
-}
-.book__pulse {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--yellow);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .book__pulse::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--yellow);
-    animation: book-pulse 2.2s var(--ease) infinite;
-  }
-}
-@keyframes book-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  70%,
-  100% {
-    transform: scale(2.8);
-    opacity: 0;
   }
 }
 .book__label {
@@ -497,7 +473,7 @@ address {
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 40px;
+  height: 44px;
   padding: 0 4px 0 8px;
   background: none;
   border: 0;
@@ -745,7 +721,7 @@ address {
   text-decoration: none;
 }
 .site-menu__links .mono {
-  color: var(--red);
+  color: var(--color-rd-muted); /* red on black is only 3.9:1 */
   min-width: 2.5ch;
 }
 .site-menu__links a[aria-current="page"] {
@@ -998,9 +974,9 @@ address {
 }
 .sheet-index a {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
-  padding: 6px 0;
+  min-height: 44px;
   border-bottom: 1px dashed var(--line);
   font-size: 15.5px;
   font-weight: 600;
@@ -1032,6 +1008,9 @@ address {
 }
 
 .tb-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: clamp(22px, 2vw, 28px);
   font-weight: 850;
   font-stretch: 120%;
@@ -1049,6 +1028,9 @@ address {
   line-height: 1.5;
 }
 .tb-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-underline-offset: 4px;
@@ -1066,6 +1048,9 @@ address {
   color: var(--graphite);
 }
 .tb-field {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   flex: 1 1 auto;
   padding: 10px 14px;
   border-right: 1px solid var(--ink);
@@ -1096,6 +1081,9 @@ address {
   font-size: 10.5px;
 }
 .site-footer__credit a {
+  display: inline-block;
+  padding-block: 14px;
+  margin-block: -14px;
   color: var(--red-ink);
   font-weight: 700;
 }
@@ -1143,8 +1131,10 @@ address {
   display: grid;
   gap: 24px;
 }
+/* Text on the red band is solid white: white on red is 4.68:1, while
+   yellow (3.22:1) and ink (3.90:1) fail for small text. */
 .call-band .label {
-  color: rgb(255 255 255 / 0.8);
+  color: #fff;
 }
 .call-band__title {
   font-size: clamp(36px, 5.4vw, 80px);
@@ -1155,7 +1145,7 @@ address {
   max-width: 16ch;
 }
 .call-band__text {
-  color: rgb(255 255 255 / 0.9);
+  color: #fff;
   font-size: 17px;
   line-height: 1.6;
   max-width: 60ch;
@@ -1175,7 +1165,7 @@ address {
   transition: color 0.25s var(--ease);
 }
 .call-band__phone .mono {
-  color: var(--yellow);
+  color: #fff;
   font-size: 12px;
 }
 .call-band__phone:hover {
@@ -1185,7 +1175,8 @@ address {
   text-decoration-color: var(--yellow);
 }
 .call-band .link--light:hover {
-  color: var(--ink);
+  color: #fff;
+  text-decoration-thickness: 3px;
 }
 
 /* =========================================================
@@ -1397,6 +1388,12 @@ address {
   color: var(--graphite);
 }
 .sheet-hero__crumbs a {
+  /* 44px tap area without changing the row's height */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -13px -8px;
+  padding-inline: 8px;
   text-decoration: none;
 }
 .sheet-hero__crumbs a:hover {
@@ -2260,6 +2257,9 @@ textarea.field__input {
   line-height: 1.5;
 }
 .home-contact__details a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
 }
 .home-contact__details a:hover {
@@ -2536,6 +2536,20 @@ textarea.field__input {
   color: var(--graphite);
   max-width: 60ch;
   font-size: 16px;
+}
+.services__outro a {
+  /* inline in the sentence, with a 44px tap area */
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 4px;
+}
+.services__outro a:hover {
+  color: var(--red-ink);
 }
 
 /* Product pages */

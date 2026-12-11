@@ -6,7 +6,9 @@ import Figure from "@/components/ui/Figure";
 import SectionHead from "@/components/ui/SectionHead";
 import SheetHero from "@/components/ui/SheetHero";
 import WorkOrder from "@/components/ui/WorkOrder";
+import Link from "next/link";
 import { contactInfo } from "@/data/contact";
+import { showOnlineStoreLink } from "@/data/navigation";
 import {
   servicesBottomImages,
   servicesHeading,
@@ -94,7 +96,19 @@ export default function ServicesPage() {
             </div>
           ))}
         </div>
-        <p className="services__outro">{servicesOutro}</p>
+        {/* The original "go to our Online Store" line only makes sense
+            while the store link is switched on (src/data/navigation.ts). */}
+        <p className="services__outro">
+          {showOnlineStoreLink ? (
+            servicesOutro
+          ) : (
+            <>
+              Call <a href={contactInfo.phoneHref}>{contactInfo.phone}</a> or{" "}
+              <Link href="/contact">send an enquiry</Link> to book any of these
+              jobs in.
+            </>
+          )}
+        </p>
       </section>
 
       <section
