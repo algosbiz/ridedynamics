@@ -32,8 +32,6 @@ const SPRING = "elastic.out(1, 0.36)";
 const WIDE = 125;
 const NARROW = 66;
 
-// How much travel the gauge reports at the bottom of the page.
-const GAUGE_MM = 120;
 
 const belowFold = (el: Element) =>
   el.getBoundingClientRect().top > window.innerHeight * 0.92;
@@ -177,12 +175,12 @@ function travelGauge() {
     end: "max",
     onUpdate: (self) => {
       gauge.style.setProperty("--travel", self.progress.toFixed(4));
-      value.textContent = String(Math.round(self.progress * GAUGE_MM)).padStart(3, "0");
+      value.textContent = String(Math.round(self.progress * 100));
     },
   });
   return () => {
     gauge.style.removeProperty("--travel");
-    value.textContent = "000";
+    value.textContent = "0";
   };
 }
 

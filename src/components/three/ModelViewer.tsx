@@ -174,7 +174,7 @@ export default function ModelViewer({
       )}
 
       {ready && (
-        <p className="pointer-events-none absolute right-0 bottom-0 left-0 text-center font-mono text-[11px] tracking-[0.08em] text-rd-graphite uppercase">
+        <p className="pointer-events-none absolute right-0 bottom-0 left-0 text-center font-mono text-[12px] tracking-[0.08em] text-rd-graphite uppercase">
           Drag to turn
         </p>
       )}

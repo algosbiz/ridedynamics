@@ -64,10 +64,22 @@ export default function ContactForm() {
         <button className="btn" type="submit">
           Send enquiry
         </button>
+        {/* The page cannot tell whether an email app really opened, so
+            after sending it says what should have happened and gives the
+            address and phone number as a way through either way. */}
         <p className="form__note" role="status">
-          {prepared
-            ? "Your email draft is ready in your email app. Send it there to complete your enquiry."
-            : "Opens your email app with your enquiry filled in."}
+          {prepared ? (
+            <>
+              Your email app should now show the enquiry, ready to send. If it
+              did not open, email{" "}
+              <a href={`mailto:${contactInfo.emails[0]}`}>
+                {contactInfo.emails[0]}
+              </a>{" "}
+              or call <a href={contactInfo.phoneHref}>{contactInfo.phone}</a>.
+            </>
+          ) : (
+            "Opens your email app with your enquiry filled in."
+          )}
         </p>
       </div>
     </form>

@@ -804,7 +804,7 @@ address {
   .travel__label,
   .travel__value {
     writing-mode: vertical-rl;
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--graphite);
   }
   .travel__label {
@@ -983,7 +983,7 @@ address {
   padding: 2px 7px;
   background: var(--ink);
   color: var(--paper);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .tb-phone {
@@ -2103,6 +2103,20 @@ textarea.field__input {
   color: var(--graphite);
   font-size: 14px;
   max-width: 40ch;
+}
+.form__note a {
+  /* inline in the sentence, with a 44px tap area */
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.form__note a:hover {
+  text-decoration-thickness: 2px;
 }
 
 .home-contact {
