@@ -32,7 +32,7 @@ export default function ProductPage({
         path={content.href}
         sheet={sheets[content.model]}
         field={content.title}
-        eyebrow={`${brand} · stocked and fitted by Ride Dynamics`}
+        eyebrow={`${brand} · ${content.role}`}
         title={content.title}
         lead={content.lead}
         actions={
@@ -147,7 +147,7 @@ export default function ProductPage({
         <Faq items={content.faq} />
       </section>
 
-      <CallBand title={`Get ${brand} on your bike`}>
+      <CallBand title={content.callTitle}>
         <p>
           {showOnlineStoreLink
             ? content.storeLine

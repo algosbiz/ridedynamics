@@ -25,23 +25,24 @@ export const servicesList = [
 export const servicesOutro =
   "Go to our Online Store to find out more about the services we can offer you and your motorcycle";
 
-// Pictures down the right-hand side of the Services page.
+// Pictures down the right-hand side of the Services page. The file names
+// came over from the old site; the alt text says what each photo shows.
 export const servicesSideImages: PageImage[] = [
   {
     src: "/images/services/services-photo-1.png",
-    alt: "Ride Dynamics workshop badge",
+    alt: "Technician working underneath a motorcycle",
     width: 187,
     height: 187,
   },
   {
     src: "/images/services/services-photo-2.png",
-    alt: "Motorcycle suspension servicing",
+    alt: "Front forks stripped down, parts laid out",
     width: 326,
     height: 188,
   },
   {
     src: "/images/services/services-photo-3.png",
-    alt: "Custom motorcycle build",
+    alt: "Rear shock on a stand at the workbench",
     width: 326,
     height: 438,
   },
@@ -51,13 +52,13 @@ export const servicesSideImages: PageImage[] = [
 export const servicesBottomImages: PageImage[] = [
   {
     src: "/images/services/services-photo-4.png",
-    alt: "Motorcycle brake and suspension work",
+    alt: "Suspension tools in a workshop drawer",
     width: 213,
     height: 118,
   },
   {
     src: "/images/services/services-photo-5.png",
-    alt: "Motorcycle fork servicing",
+    alt: "Fittings and caps in a workshop drawer",
     width: 214,
     height: 118,
   },

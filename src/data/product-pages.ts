@@ -31,6 +31,10 @@ import {
 export type ProductPageContent = {
   title: string; // the page's h1
   href: string;
+  // What Ride Dynamics does with the brand, for the hero line under the
+  // title: parts are stocked and fitted, oils are supplied.
+  role: string;
+  callTitle: string; // heading of the red call band at the bottom
   brand: string;
   // One short fact, taken from the specs below. Shown in the header's
   // Parts menu and on the homepage brand rows.
@@ -54,6 +58,8 @@ const lastOf = (list: string[]) => list[list.length - 1];
 export const suspensionPage: ProductPageContent = {
   title: "Suspension Parts",
   href: "/suspension-parts",
+  role: "stocked and fitted by Ride Dynamics",
+  callTitle: "Get K-Tech on your bike",
   brand: "K-Tech",
   fact: "Over 20 years in racing",
   model: "suspension",
@@ -80,7 +86,7 @@ export const suspensionPage: ProductPageContent = {
   specs: [
     { label: "Brand", value: "K-Tech Suspension" },
     { label: "Track record", value: "Over 20 years in global road racing and motocross championships" },
-    { label: "Race series", value: "ASBK, NZSBK, BSB, Moto America, WSS and motocross worldwide" },
+    { label: "Race series", value: "ASBK, NZSBK, BSB, MotoAmerica, WSS and motocross worldwide" },
     { label: "Made for", value: "Road bikes, dirt bikes and cruisers" },
     { label: "Quality", value: "ISO9001 accredited" },
     { label: "Fitted by", value: "Ride Dynamics, Gold Coast suspension tuning shop" },
@@ -107,8 +113,10 @@ export const suspensionPage: ProductPageContent = {
 export const brakesPage: ProductPageContent = {
   title: "Brake Components",
   href: "/brake-components",
+  role: "stocked and fitted by Ride Dynamics",
+  callTitle: "Get Accossato on your bike",
   brand: "Accossato",
-  fact: "Italian, since 1969",
+  fact: "Since 1969",
   model: "brake",
   modelFallback: {
     src: "/images/home/category-brake-components.png",
@@ -118,14 +126,16 @@ export const brakesPage: ProductPageContent = {
   },
   logo: brakesLogo,
   logoOnDark: true,
-  lead: "Italian brake, clutch and control components, made since 1969 and raced in MOTO 2, MOTO 3, WSBK and WSS.",
+  lead: "Brake, clutch and control components from Italy, raced in MOTO 2, MOTO 3, WSBK and WSS.",
   storyTitle: "Italian since 1969",
   story: brakesParagraphs.slice(0, -1),
   storeLine: lastOf(brakesParagraphs),
   range: [
     { image: brakesDetailImages[0], title: "Brake calipers", kicker: "Stopping" },
     { image: brakesDetailImages[1], title: "Master cylinders", kicker: "Brake & clutch" },
-    { image: brakesDetailImages[2], title: "Controls", kicker: "Levers & bars" },
+    // The third photo (accossato-controls.jpg) is a brake disc, whatever
+    // its file name says.
+    { image: brakesDetailImages[2], title: "Brake discs", kicker: "Discs" },
   ],
   gallery: brakesMainImages,
   specs: [
@@ -148,7 +158,7 @@ export const brakesPage: ProductPageContent = {
     {
       question: "Are these the same parts the racers use?",
       answer:
-        "Yes. The products are used by riders such as Tom Luthi, Kenan Sofuoglu, Xavi Fores and Michelle Piro in the very top tiers of racing, and the same products can be bought for your motorcycle at very reasonable prices.",
+        "Yes. The products are used by riders such as Tom Lüthi, Kenan Sofuoglu, Xavi Fores and Michele Pirro in the very top tiers of racing, and the same products can be bought for your motorcycle at very reasonable prices.",
     },
     {
       question: "Can Ride Dynamics service my brakes?",
@@ -161,6 +171,8 @@ export const brakesPage: ProductPageContent = {
 export const lubricantsPage: ProductPageContent = {
   title: "Lubricants",
   href: "/lubricants",
+  role: "supplied by Ride Dynamics",
+  callTitle: "Put Rock Oil in your bike",
   brand: "Rock Oil",
   fact: "Established 1928",
   model: "lubricants",
@@ -172,7 +184,7 @@ export const lubricantsPage: ProductPageContent = {
   },
   logo: lubricantsLogo,
   logoOnDark: false,
-  lead: "High quality lubricants since 1928 and the official lubricant of the MCE British Superbike Series.",
+  lead: "High quality lubricants and the official lubricant of the MCE British Superbike Series.",
   storyTitle: "Tested in British Superbike",
   story: lubricantsParagraphs.slice(0, -1),
   storeLine: lastOf(lubricantsParagraphs),

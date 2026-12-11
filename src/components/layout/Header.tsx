@@ -258,7 +258,10 @@ export default function Header() {
         <div className="parts-panel__inner">
           <div className="parts-panel__intro">
             <p className="mono">Parts · 3 brands</p>
-            <p>Stocked and fitted by Ride Dynamics at the Yatala workshop.</p>
+            <p>
+              Stocked at the Yatala workshop. Suspension and brake parts are
+              fitted there too.
+            </p>
             <Link className="link" href="/services">
               Fitting and servicing
             </Link>

@@ -10,9 +10,9 @@ export const homeLead =
 
 // The grey paragraphs that follow the opening line.
 export const homeIntro = [
-  "Specialising in Service, Repairs and Performance Modifications to suspension units for all types of motorcycles and for all types of riding. We also provide Motorcycle Braking components to service or upgrade your motorcycles stopping abilities.",
+  "Specialising in Service, Repairs and Performance Modifications to suspension units for all types of motorcycles and for all types of riding. We also provide Motorcycle Braking components to service or upgrade your motorcycle's stopping abilities.",
   "Ride Dynamics can provide you with all your motorcycle fluids including Engine Oils, Brake Fluids, Chain Lube, Coolant and Cleaning Products. Ride Dynamics carefully selects the brands it chooses to use and recommend.",
-  "We use everything ourselves, giving us the confidence to provide our customers with the best service and advice possible. K-Tech Suspension, Accossato Brakes and Controls and Rock oils are proven winners and are highly reputable companies the world over.",
+  "We use everything ourselves, giving us the confidence to provide our customers with the best service and advice possible. K-Tech Suspension, Accossato Brakes and Controls and Rock Oil are proven winners and are highly reputable companies the world over.",
 ];
 
 // The second red line, further down the page.

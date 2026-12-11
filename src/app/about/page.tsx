@@ -37,7 +37,7 @@ export default function AboutPage() {
         field="About"
         eyebrow="Gold Coast motorcycle suspension tuning"
         title="About us"
-        lead="Ride Dynamics is a Gold Coast based Motorcycle Suspension Tuning Business."
+        lead="Ride Dynamics was born in late 2016, when the shop turned its focus 100% to suspension tuning."
         actions={
           <>
             <a className="btn" href="#story">

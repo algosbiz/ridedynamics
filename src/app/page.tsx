@@ -39,6 +39,9 @@ export const metadata: Metadata = pageMetadata({
 
 const brands = [suspensionPage, brakesPage, lubricantsPage];
 
+// The text after the first full stop of a two-sentence paragraph.
+const secondSentence = (text: string) => text.slice(text.indexOf(". ") + 2);
+
 // The homepage shows a short work order; the full list is on /services.
 const featuredJobs = [0, 4, 1, 8];
 
@@ -105,7 +108,7 @@ export default function HomePage() {
       {/* 01: Intro ----------------------------------------------- */}
       <section className="section home-intro" aria-labelledby="intro-title">
         <p className="mono label">
-          First and foremost
+          The shop
         </p>
         <h2 className="home-intro__statement" id="intro-title" data-reveal>
           A motorcycle suspension tuning shop. Service, repairs and
@@ -114,7 +117,9 @@ export default function HomePage() {
           riding.
         </h2>
         <div className="home-intro__cols">
-          <p>{homeIntro[0]}</p>
+          {/* The statement above already says the first sentence of
+              homeIntro[0], so only its second sentence is shown here. */}
+          <p>{secondSentence(homeIntro[0])}</p>
           <p>{homeIntro[1]}</p>
         </div>
       </section>
@@ -129,7 +134,9 @@ export default function HomePage() {
           title="Proven winners the world over"
           id="range-title"
         >
-          <p>{homeIntro[2]}</p>
+          {/* The first sentence ("We use everything ourselves...") is the
+              workshop quote further down, so it is not repeated here. */}
+          <p>{secondSentence(homeIntro[2])}</p>
         </SectionHead>
         <ul className="bins">
           {homeCategories.map((category, index) => {
@@ -176,7 +183,7 @@ export default function HomePage() {
         <div className="home-jobs__head">
           <SectionHead
             kicker="Work order"
-            title="Suspension tuning, first and foremost"
+            title="What we work on"
             id="jobs-title"
           >
             <p>{servicesIntro}</p>
@@ -210,10 +217,10 @@ export default function HomePage() {
                 width={655}
                 height={202}
                 sizes="(min-width: 851px) 46vw, 90vw"
-                alt="Ride Dynamics racing suspension, Gold Coast"
+                alt="A motocross rider, a road racer and a cruiser rider"
               />
               <figcaption className="mono">
-                <b>Fig. 01</b> Racing suspension, Gold Coast
+                <b>Fig. 01</b> Motocross, road racing and cruisers
               </figcaption>
             </figure>
             <blockquote className="workshop__quote">
