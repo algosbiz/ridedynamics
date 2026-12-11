@@ -3,8 +3,11 @@
 export const site = {
   name: "Ride Dynamics",
   productionUrl: "https://ridedynamics.com.au",
-  // The original site uses this same title on every page.
-  homeTitle: "Motorcycle Suspension Specialist | Ride Dynamics",
+  // The homepage title; every other page sets its own in its page.tsx.
+  homeTitle: "Motorcycle Suspension Specialist Gold Coast | Ride Dynamics",
+  // The business is in Queensland, so pages are marked Australian English.
+  lang: "en-AU",
+  locale: "en_AU", // Open Graph spelling of the same thing
 };
 
 // Vercel sets VERCEL_ENV to "production", "preview" or "development".

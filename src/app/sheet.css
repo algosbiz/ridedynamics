@@ -1402,9 +1402,18 @@ address {
 .sheet-hero__crumbs a:hover {
   color: var(--red-ink);
 }
-.sheet-hero__eyebrow {
-  color: var(--red-ink);
+.sheet-hero__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   margin-top: clamp(24px, 6vh, 72px);
+}
+/* Part of the h1, shown above the big title. */
+.sheet-hero__eyebrow {
+  order: -1;
+  margin-bottom: 18px;
+  color: var(--red-ink);
+  line-height: 1.4;
 }
 .sheet-hero__title {
   /* --word: letters in the longest word, --chars: in the whole title.

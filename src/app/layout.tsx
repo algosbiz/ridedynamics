@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import TravelGauge from "@/components/layout/TravelGauge";
 import MotionDirector from "@/components/motion/MotionDirector";
 import { isProduction, site } from "@/data/site";
+import { businessJsonLd, jsonLd } from "@/lib/seo";
 
 // Archivo carries the whole site. Its width axis (62%-125%) is what lets
 // the display type compress and rebound like a spring.
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
   // Makes every canonical URL below resolve against the live domain.
   metadataBase: new URL(site.productionUrl),
   title: site.homeTitle,
+  applicationName: site.name,
   // Preview and local builds must not be indexed as copies of the real site.
   robots: isProduction
     ? { index: true, follow: true }
@@ -42,11 +44,16 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en-US"
+      lang={site.lang}
       data-scroll-behavior="smooth"
       className={`${archivo.variable} ${jetbrains.variable}`}
     >
       <body className="flex min-h-screen flex-col">
+        {/* Who the business is, for search engines (LocalBusiness). */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={jsonLd(businessJsonLd())}
+        />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

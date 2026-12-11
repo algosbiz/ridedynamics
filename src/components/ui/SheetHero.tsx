@@ -1,11 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
+import { breadcrumbJsonLd, jsonLd } from "@/lib/seo";
 
 // The opening of every inner page, laid out like the head of a setup
 // sheet: a row of typewriter fields, then the page title set very wide.
 // The title is a "spring": it compresses as the visitor scrolls past.
 
 type SheetHeroProps = {
+  path: string; // the page's own address, e.g. "/about"
   sheet: string; // e.g. "02"
   field: string; // short label in the sheet header, e.g. "About"
   eyebrow: string;
@@ -17,6 +19,7 @@ type SheetHeroProps = {
 };
 
 export default function SheetHero({
+  path,
   sheet,
   field,
   eyebrow,
@@ -43,7 +46,10 @@ export default function SheetHero({
         <span aria-hidden="true">/</span>
         <span aria-current="page">{field}</span>
       </nav>
-      <p className="sheet-hero__eyebrow mono">{eyebrow}</p>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(breadcrumbJsonLd(field, path))}
+      />
       <h1
         className="sheet-hero__title"
         id="page-title"
@@ -57,6 +63,11 @@ export default function SheetHero({
         <span className="spring-type" data-spring="compress">
           {title}
         </span>
+        {/* The eyebrow is part of the heading, so the h1 reads in full
+            ("About us, Gold Coast motorcycle suspension tuning"). It is
+            shown above the big title by CSS order. */}
+        <span className="sr-only">, </span>
+        <span className="sheet-hero__eyebrow mono">{eyebrow}</span>
       </h1>
       {visual && <div className="sheet-hero__visual">{visual}</div>}
       {(lead || actions) && (

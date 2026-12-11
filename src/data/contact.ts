@@ -6,6 +6,15 @@ export const contactInfo = {
   // Australian mobile in international form, used for the tap-to-call link.
   phoneHref: "tel:+61433571482",
   address: ["22/55 Commerce Circuit", "Yatala", "Queensland 4207", "Australia"],
+  // The same address split into fields, for search engines (structured
+  // data). Keep it in step with the lines above.
+  postal: {
+    street: "22/55 Commerce Circuit",
+    locality: "Yatala",
+    region: "QLD",
+    postcode: "4207",
+    country: "AU",
+  },
   emails: ["Contact@ridedynamics.com.au", "Admin@ridedynamics.com.au"],
   abn: "85 164 273 876",
 };

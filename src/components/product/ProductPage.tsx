@@ -29,6 +29,7 @@ export default function ProductPage({
   return (
     <div className={`page product product--${content.model}`}>
       <SheetHero
+        path={content.href}
         sheet={sheets[content.model]}
         field={content.title}
         eyebrow={`${brand} · stocked and fitted by Ride Dynamics`}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import CallBand from "@/components/ui/CallBand";
@@ -7,12 +8,12 @@ import SectionHead from "@/components/ui/SectionHead";
 import SheetHero from "@/components/ui/SheetHero";
 import { aboutGallery, aboutParagraphs } from "@/data/about";
 
-export const metadata: Metadata = {
-  title: "About | Ride Dynamics",
+export const metadata: Metadata = pageMetadata({
+  title: "About Ride Dynamics | Gold Coast Suspension Tuning",
   description:
     "Ride Dynamics is a Gold Coast based Motorcycle Suspension Tuning Business, covering all aspects of motorcycle suspension for all types of motorcycles.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 // The story is told as a logbook. Each entry is one paragraph of the
 // original About page; the stamp is a label for it, taken from that
@@ -31,9 +32,10 @@ export default function AboutPage() {
   return (
     <div className="page about">
       <SheetHero
+        path="/about"
         sheet="02"
         field="About"
-        eyebrow="Gold Coast based"
+        eyebrow="Gold Coast motorcycle suspension tuning"
         title="About us"
         lead="Ride Dynamics is a Gold Coast based Motorcycle Suspension Tuning Business."
         actions={

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import CallBand from "@/components/ui/CallBand";
 import Figure from "@/components/ui/Figure";
@@ -17,12 +18,12 @@ import {
   serviceTitles,
 } from "@/data/services";
 
-export const metadata: Metadata = {
-  title: "Services | Ride Dynamics",
+export const metadata: Metadata = pageMetadata({
+  title: "Motorcycle Suspension Services Gold Coast | Ride Dynamics",
   description:
-    "Ride Dynamics offers full Motorcycle Suspension and Brake Servicing, Custom Motorcycle Building, and Rider Development and Training Services.",
-  alternates: { canonical: "/services" },
-};
+    "Motorcycle suspension and brake servicing, repairs and upgrades on the Gold Coast, plus custom motorcycle building and rider development.",
+  path: "/services",
+});
 
 // Which part of the bike each group of jobs works on.
 const groups = [
@@ -41,9 +42,10 @@ export default function ServicesPage() {
   return (
     <div className="page services">
       <SheetHero
+        path="/services"
         sheet="03"
         field="Services"
-        eyebrow="Suspension · Brakes · Custom builds"
+        eyebrow="Motorcycle suspension, brakes and custom builds"
         title={servicesHeading}
         lead={servicesIntro}
         actions={

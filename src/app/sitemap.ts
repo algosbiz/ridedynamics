@@ -1,86 +1,60 @@
 import type { MetadataRoute } from "next";
 import { aboutGallery } from "@/data/about";
-import { brakesDetailImages, brakesLogo, brakesMainImages } from "@/data/brakes";
 import { homeCategories } from "@/data/home";
-import {
-  lubricantsLogo,
-  lubricantsProductsImage,
-  lubricantsSideImages,
-} from "@/data/lubricants";
 import { navItems } from "@/data/navigation";
-import { servicesBottomImages, servicesSideImages } from "@/data/services";
-import { site } from "@/data/site";
 import {
-  suspensionBottomImages,
-  suspensionCartridgeKitImage,
-  suspensionForkInternalsImage,
-  suspensionLogo,
-  suspensionRearShockImage,
-} from "@/data/suspension";
+  brakesPage,
+  lubricantsPage,
+  suspensionPage,
+  type ProductPageContent,
+} from "@/data/product-pages";
+import { servicesBottomImages, servicesSideImages } from "@/data/services";
+import { absoluteUrl } from "@/lib/seo";
 
 // Next.js turns this file into /sitemap.xml automatically.
 // The list of pages comes from the same menu as the header, so adding a
 // page to src/data/navigation.ts also adds it to the sitemap.
+//
+// No lastModified date is given: the only date available here would be
+// the time of the build, the same for every page, and search engines learn
+// to ignore a date that changes on every deploy.
 
-const SUSPENSION_UNIT = "/images/common/suspension-unit.png";
-
-// The badge in the footer appears on every page.
-const imagesOnEveryPage = ["/images/logo/ride-dynamics-logo-small.png"];
+// The pictures a brand page shows: its logo, its 3D stand-in photo, the
+// parts list and the photos below. Read from the same content the page
+// renders, so the two cannot drift apart.
+const productImages = (page: ProductPageContent) => [
+  page.logo.src,
+  page.modelFallback.src,
+  ...page.range.map((item) => item.image.src),
+  ...page.gallery.map((image) => image.src),
+];
 
 // The pictures each page shows. The old website listed its pictures in
 // its sitemap too, so we keep doing that after the move - it helps them
-// stay in Google Images.
+// stay in Google Images. Only pictures actually on the page are listed.
 const imagesByPage: Record<string, string[]> = {
   "/": [
-    "/images/logo/ride-dynamics-logo.png",
-    "/images/common/contact-details.png",
     "/images/home/ride-dynamics-racing-suspension-gold-coast.jpg",
     ...homeCategories.map((category) => category.image),
+    servicesSideImages[2].src,
   ],
   "/about": [
-    "/images/about/ride-dynamics-emblem.png",
     "/images/about/ride-dynamics-workshop.png",
+    "/images/about/ride-dynamics-emblem.png",
     ...aboutGallery.map((image) => image.src),
   ],
   "/services": [
     ...servicesSideImages.map((image) => image.src),
     ...servicesBottomImages.map((image) => image.src),
   ],
-  "/suspension-parts": [
-    suspensionLogo.src,
-    SUSPENSION_UNIT,
-    suspensionRearShockImage.src,
-    suspensionForkInternalsImage.src,
-    suspensionCartridgeKitImage.src,
-    ...suspensionBottomImages.map((image) => image.src),
-  ],
-  "/brake-components": [
-    brakesLogo.src,
-    SUSPENSION_UNIT,
-    ...brakesMainImages.map((image) => image.src),
-    ...brakesDetailImages.map((image) => image.src),
-  ],
-  "/lubricants": [
-    lubricantsLogo.src,
-    SUSPENSION_UNIT,
-    ...lubricantsSideImages.map((image) => image.src),
-    lubricantsProductsImage.src,
-  ],
-  "/contact": [
-    "/images/logo/ride-dynamics-logo.png",
-    "/images/common/contact-details.png",
-  ],
+  "/suspension-parts": productImages(suspensionPage),
+  "/brake-components": productImages(brakesPage),
+  "/lubricants": productImages(lubricantsPage),
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return navItems.map((item) => ({
-    url: item.href === "/" ? site.productionUrl : `${site.productionUrl}${item.href}`,
-    lastModified: new Date(),
-    // The old sitemap used these same two values on every page.
-    changeFrequency: "weekly" as const,
-    priority: 0.5,
-    images: [...(imagesByPage[item.href] ?? []), ...imagesOnEveryPage].map(
-      (path) => `${site.productionUrl}${path}`,
-    ),
+    url: absoluteUrl(item.href),
+    images: [...new Set(imagesByPage[item.href] ?? [])].map(absoluteUrl),
   }));
 }

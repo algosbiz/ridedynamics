@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/home/ContactForm";
@@ -29,12 +30,12 @@ import {
 } from "@/data/services";
 import { site } from "@/data/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: site.homeTitle,
   description:
-    "Ride Dynamics is a Gold Coast motorcycle suspension tuning shop, specialising in service, repairs and performance modifications to suspension units for all types of motorcycles.",
-  alternates: { canonical: "/" },
-};
+    "Gold Coast motorcycle suspension tuning shop. Service, repairs and performance modifications for all motorcycles, plus K-Tech, Accossato and Rock Oil parts.",
+  path: "/",
+});
 
 const brands = [suspensionPage, brakesPage, lubricantsPage];
 

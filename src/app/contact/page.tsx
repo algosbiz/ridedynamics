@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import ContactForm from "@/components/home/ContactForm";
 import SectionHead from "@/components/ui/SectionHead";
 import SheetHero from "@/components/ui/SheetHero";
@@ -6,18 +7,19 @@ import SpecTable from "@/components/ui/SpecTable";
 import { contactInfo } from "@/data/contact";
 import { site } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Contact | Ride Dynamics",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Ride Dynamics | Yatala, Gold Coast QLD",
   description:
     "Contact Ride Dynamics, motorcycle suspension and brake specialist. 22/55 Commerce Circuit, Yatala, Queensland 4207. Phone 0433 571 482.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const webAddress = site.productionUrl.replace(/^https?:\/\//, "");
   return (
     <div className="page contact-page">
       <SheetHero
+        path="/contact"
         sheet="07"
         field="Contact"
         eyebrow="Motorcycle suspension and brake specialist"
