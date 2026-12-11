@@ -1153,6 +1153,7 @@ address {
   color: var(--ink);
 }
 .call-band .link--light {
+  color: #fff; /* paper on red is only 4.1:1 */
   text-decoration-color: var(--yellow);
 }
 .call-band .link--light:hover {
@@ -1208,14 +1209,28 @@ address {
   font-weight: 850;
   letter-spacing: -0.025em;
 }
+/* Each line is one line in every font, so the hero keeps its height when
+   the web font replaces the fallback (no layout shift on load). */
 .home-hero__line {
   display: block;
   line-height: 0.84;
+  white-space: nowrap;
 }
 .home-hero__line--small,
 .home-hero__line--right {
   font-size: clamp(30px, 5.2vw, 76px);
   font-stretch: 125%;
+}
+.home-hero__line--right {
+  /* "& BRAKE SPECIALIST" is about 15.7em wide; it shrinks to stay on one
+     line on phones instead of wrapping */
+  font-size: min(clamp(30px, 5.2vw, 76px), calc(var(--fit-w) / 15.9));
+}
+/* A block, not inline-block: an inline-block's line box depends on the
+   font's metrics, which change when the web font loads. */
+.home-hero__line--big .spring-type,
+.footer-mark__word .spring-type {
+  display: block;
 }
 .home-hero__line--big {
   /* "SUSPENSION" is 8.72em wide at full width */
@@ -1239,6 +1254,16 @@ address {
   align-items: end;
   padding-top: 22px;
   border-top: 1px solid var(--ink);
+}
+@media (min-width: 851px) {
+  /* Room for three lines of the lead in any font: the title above is
+     pushed down by margin-top:auto, so a foot that grows when the web
+     font loads would shift the whole hero. */
+  .home-hero__foot .lead {
+    min-height: 4.5em;
+    display: flex;
+    align-items: flex-end;
+  }
 }
 .home-hero__scale {
   display: flex;
@@ -1269,8 +1294,23 @@ address {
   --h: clamp(40px, 6.4vw, 96px);
   --eye: calc(var(--h) * 1.15);
   position: relative;
-  width: var(--shock, 100%);
+  width: 100%;
   height: var(--h);
+}
+/* Compression (set by src/lib/motion.ts): the right eye and the damper
+   body slide left by --dx while the rod and coils shorten with scaleX.
+   Transforms move nothing else on the page, so there is no layout shift. */
+.shock__eye--right,
+.shock__body {
+  transform: translateX(calc(-1 * var(--dx, 0px)));
+}
+.shock__rod {
+  transform-origin: left center;
+  transform: scaleX(var(--sr, 1));
+}
+.shock__coils {
+  transform-origin: left center;
+  transform: scaleX(var(--sx, 1));
 }
 .shock__eye {
   position: absolute;
@@ -1393,6 +1433,13 @@ address {
   margin-bottom: 18px;
   color: var(--graphite);
   line-height: 1.4;
+}
+/* Phones: every word of the title on its own line, so the line count is
+   the same in the fallback font and in Archivo (no shift on load). */
+@media (max-width: 850px) {
+  .sheet-hero__title .word {
+    display: block;
+  }
 }
 .sheet-hero__title {
   /* --word: letters in the longest word, --chars: in the whole title.

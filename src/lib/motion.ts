@@ -38,6 +38,17 @@ const belowFold = (el: Element) =>
 
 // A spring keeps two kinds of compression and shows the larger one: the
 // load rebound (played once) and the scroll squeeze (scrubbed).
+// Shortens the shock by 46% of its length at full compression, using
+// transforms only (see .shock in sheet.css).
+function compressShock(shock: HTMLElement, c: number) {
+  const dx = shock.offsetWidth * 0.46 * c;
+  const rod = shock.querySelector<HTMLElement>(".shock__rod");
+  const coils = shock.querySelector<HTMLElement>(".shock__coils");
+  shock.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+  if (rod?.offsetWidth) shock.style.setProperty("--sr", ((rod.offsetWidth - dx) / rod.offsetWidth).toFixed(4));
+  if (coils?.offsetWidth) shock.style.setProperty("--sx", ((coils.offsetWidth - dx) / coils.offsetWidth).toFixed(4));
+}
+
 function makeSpring(
   text: HTMLElement | null,
   shock: HTMLElement | null,
@@ -46,7 +57,7 @@ function makeSpring(
   return () => {
     const c = Math.max(state.load, state.scroll);
     if (text) text.style.setProperty("--wdth", `${WIDE - (WIDE - NARROW) * Math.max(c, 0)}%`);
-    if (shock) shock.style.setProperty("--shock", `${100 - 46 * Math.max(c, -0.03)}%`);
+    if (shock) compressShock(shock, Math.max(c, -0.03));
   };
 }
 
@@ -115,13 +126,15 @@ function reveals(root: HTMLElement) {
     .toArray<HTMLElement>("[data-reveal]", root)
     .filter(belowFold);
   if (!items.length) return;
-  gsap.set(items, { autoAlpha: 0, y: 32 });
+  // opacity, not visibility: a heading waiting to fade in must still be
+  // in the accessibility tree (and the heading order) for screen readers.
+  gsap.set(items, { opacity: 0, y: 32 });
   ScrollTrigger.batch(items, {
     start: "top 90%",
     once: true,
     onEnter: (batch) =>
       gsap.to(batch, {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         duration: 1,
         stagger: 0.09,
@@ -230,7 +243,7 @@ export function initMotion(root: HTMLElement): () => void {
         .querySelectorAll<HTMLElement>("[data-spring], [data-shock]")
         .forEach((el) => {
           el.style.removeProperty("--wdth");
-          el.style.removeProperty("--shock");
+          for (const prop of ["--dx", "--sr", "--sx"]) el.style.removeProperty(prop);
         });
     };
   });

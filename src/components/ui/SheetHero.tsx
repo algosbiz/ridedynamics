@@ -61,7 +61,12 @@ export default function SheetHero({
         }
       >
         <span className="spring-type" data-spring="compress">
-          {title}
+          {title.split(" ").map((word, index) => (
+            <span className="word" key={index}>
+              {index > 0 && " "}
+              {word}
+            </span>
+          ))}
         </span>
         {/* The eyebrow is part of the heading, so the h1 reads in full
             ("About us, Gold Coast motorcycle suspension tuning"). It is
